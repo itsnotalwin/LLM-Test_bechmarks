@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Frame 2027 — North Quay Cinema, 17–19 April</title>
+<meta name="description" content="Black Frame: three nights of shadow cinema at North Quay Cinema, 17–19 April 2027. Six features, two screens. Browser-only booking simulation.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1' y='1' width='18' height='18' fill='%23000000' stroke='%23ffffff' stroke-width='1.6'/%3E%3Crect x='6.5' y='6.5' width='7' height='7' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<style>
+/* ============================================================
+   BLACK FRAME 2027 — monochrome identity system
+   Palette is strictly grayscale: every colour used has R=G=B.
+   ============================================================ */
+:root{
+  --black:#000000;
+  --white:#ffffff;
+  --g05:#0d0d0d;
+  --g08:#141414;
+  --g12:#1f1f1f;
+  --g20:#333333;
+  --g30:#4d4d4d;
+  --g45:#737373;
+  --g60:#999999;
+  --g72:#b8b8b8;
+  --g84:#d6d6d6;
+  --g92:#ebebeb;
+  --font-display:"Arial Narrow","Liberation Sans Narrow","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;
+  --font-serif:Georgia,"Times New Roman",Times,serif;
+  --font-mono:"Courier New",Courier,"Liberation Mono",monospace;
+  --ring:#ffffff;
+  --maxw:1320px;
+  --head-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--black);color:var(--white);
+  font-family:var(--font-sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  accent-color:#ffffff;color-scheme:dark;overflow-x:clip;
+}
+::selection{background:var(--white);color:var(--black)}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:800}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.invert{--ring:#000000}
+.invert :focus-visible{outline-color:#000000}
+input,select,textarea{font:inherit;color:inherit}
+input:-webkit-autofill,input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#ffffff;caret-color:#ffffff;
+  box-shadow:0 0 0 100vmin #000000 inset;
+}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#000000}
+::-webkit-scrollbar-thumb{background:#3a3a3a;border:3px solid #000000;border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:#5a5a5a}
+
+/* ---------- utilities ---------- */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.mono{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.16em;font-size:11px;line-height:1.7}
+.display{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.02em;line-height:.94}
+.dim{color:var(--g72)}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(18px,4vw,56px)}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:#fff;color:#000;padding:12px 18px;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.skip:focus{left:12px;top:12px}
+.tlink{color:var(--white);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tlink:hover{background:var(--white);color:var(--black);text-decoration:none}
+.hatch{background:repeating-linear-gradient(45deg,#000 0 7px,#161616 7px 14px)}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:#000000;border-bottom:1px solid var(--g20)}
+.site-head-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:var(--head-h)}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:6px 4px}
+.brand-mark{width:20px;height:20px;flex:none}
+.brand-name{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.22em;font-size:15px}
+.brand-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--g60);text-transform:uppercase}
+.site-nav{display:flex;align-items:center;gap:6px}
+.navlink{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;text-decoration:none;padding:12px 14px;border:1px solid transparent}
+.navlink:hover,.navlink:focus-visible{background:var(--white);color:var(--black);border-color:var(--white)}
+.navlink[aria-current="page"]{background:var(--white);color:var(--black);border-color:var(--white)}
+.nav-dates{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--g60);text-transform:uppercase;padding-right:4px}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(46px,9vh,104px) 0 0}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--g60);margin-bottom:22px}
+.hero h1{font-size:clamp(58px,15.5vw,190px);line-height:.86;letter-spacing:.01em;margin-bottom:26px}
+.hero h1 .row1{display:block}
+.hero h1 .row2{display:block;padding-left:.09em}
+.hero-lede{max-width:64ch;color:var(--g84);font-size:clamp(16px,1.6vw,19px);margin-bottom:34px}
+.hero-lede em{font-family:var(--font-serif);font-style:italic}
+.htstrip{width:100%;height:26px;margin:8px 0 0;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:0 34px;padding:26px 0 8px;border-top:1px solid var(--g20);margin-top:30px}
+.fact{border-left:1px solid var(--g20);padding-left:16px;margin:8px 0}
+.fact:first-child{border-left:0;padding-left:0}
+.fact-v{font-family:var(--font-display);font-weight:800;font-size:clamp(20px,2.4vw,28px);text-transform:uppercase;letter-spacing:.03em}
+.fact-k{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g60);margin-top:2px}
+
+/* ---------- section heads & chips ---------- */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:54px 0 20px}
+.sec-head h2{font-size:clamp(28px,4.4vw,52px)}
+.sec-count{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--g60)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0 26px}
+.chip{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;padding:12px 16px;background:transparent;border:1px solid var(--g45);color:var(--white);cursor:pointer;border-radius:0}
+.chip:hover{border-color:var(--white)}
+.chip[aria-pressed="true"]{background:var(--white);color:var(--black);border-color:var(--white)}
+.chip:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+
+/* ---------- screening list ---------- */
+.screenings{border-top:1px solid var(--g20)}
+.screening{display:grid;grid-template-columns:96px 132px minmax(0,1fr) 200px auto;grid-template-areas:"t th m a c";gap:26px;padding:28px 0;border-bottom:1px solid var(--g20);align-items:start}
+.screening:hover{background:var(--g05)}
+.sc-t{grid-area:t}
+.sc-day{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g60)}
+.sc-time{font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:.02em;margin-top:4px}
+.sc-th{grid-area:th}
+.poster-frame{border:1px solid var(--g20);background:#000;width:132px;flex:none}
+.poster{width:100%;height:auto}
+.sc-m{grid-area:m;min-width:0}
+.sc-m h3{font-size:clamp(23px,3vw,36px);margin-bottom:4px}
+.sc-m h3 a{text-decoration:none}
+.sc-m h3 a:hover{text-decoration:underline;text-underline-offset:6px}
+.sc-tag{font-family:var(--font-serif);font-style:italic;color:var(--g72);margin-bottom:8px}
+.sc-meta{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g60);margin-bottom:10px}
+.sc-syn{color:var(--g84);max-width:62ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sc-a{grid-area:a}
+.sc-avail{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}
+.seatblk{flex:1 1 7px;min-width:4px;max-width:11px;height:15px;background:var(--white)}
+.seatblk.empty{background:transparent;border:1px solid var(--g30)}
+.avail-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g72)}
+.avail-label b{color:var(--white)}
+.soldout-tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--white);padding:6px 10px;margin-bottom:8px}
+.soldout-tag .bar{width:34px;height:12px}
+.soldout-tag span{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.18em}
+.sc-c{grid-area:c;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:170px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border:1px solid var(--white);background:transparent;color:var(--white);font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;text-decoration:none;cursor:pointer;border-radius:0;transition:background .15s,color .15s,border-color .15s;text-align:center}
+.btn:hover{background:var(--white);color:var(--black)}
+.btn-solid{background:var(--white);color:var(--black)}
+.btn-solid:hover{background:var(--g84);border-color:var(--g84);color:var(--black)}
+.btn-wide{width:100%}
+.btn:disabled,.btn[aria-disabled="true"]{background:transparent;color:var(--g60);border-color:var(--g30);cursor:not-allowed}
+.btn:disabled:hover,.btn[aria-disabled="true"]:hover{background:transparent;color:var(--g60);border-color:var(--g30)}
+.btn-sm{padding:10px 14px;font-size:10px}
+.linkbtn{background:none;border:0;padding:4px 2px;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--g72)}
+.linkbtn:hover{color:var(--white);background:none}
+
+/* ---------- film detail ---------- */
+.film{display:grid;grid-template-columns:minmax(240px,400px) minmax(0,1fr);gap:clamp(28px,5vw,64px);padding:44px 0 30px}
+.film-back{margin:34px 0 0}
+.film h1{font-size:clamp(40px,6.6vw,84px);margin-bottom:10px}
+.film-tag{font-family:var(--font-serif);font-style:italic;color:var(--g72);font-size:clamp(16px,1.7vw,19px);margin-bottom:20px}
+.meta-rows{border-top:1px solid var(--g20);margin-bottom:24px}
+.meta-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--g20)}
+.meta-k{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g60)}
+.meta-v{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.film-body p{color:var(--g84);max-width:66ch;font-size:clamp(15px,1.4vw,17px)}
+.note{background:var(--white);color:var(--black);padding:22px 24px;margin:26px 0;max-width:640px}
+.note-k{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;color:#3a3a3a}
+.note p{margin:0;font-family:var(--font-serif);font-size:16px;line-height:1.5}
+.cta-box{border:1px solid var(--g20);padding:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;max-width:640px;margin-top:26px}
+.cta-box .cta-txt{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g72)}
+.cta-box .cta-txt b{color:var(--white);font-size:13px}
+.soldout-box{max-width:640px;margin-top:26px;border:1px solid var(--white);padding:24px}
+.soldout-box .so-lbl{display:inline-flex;align-items:center;gap:12px;margin-bottom:12px}
+.soldout-box .so-bar{width:52px;height:16px}
+.soldout-box .so-txt{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.2em}
+.soldout-box p{color:var(--g84);margin:0 0 14px;max-width:52ch}
+.also{margin-top:34px;border-top:1px solid var(--g20);padding-top:18px}
+
+/* ---------- booking ---------- */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(26px,4vw,56px);padding:22px 0 40px;align-items:start}
+.book-head{padding:34px 0 0}
+.book-head h1{font-size:clamp(34px,5vw,64px)}
+.seatmap{border:1px solid var(--g20);padding:22px 18px 26px;margin-top:22px}
+.screen-arc{width:min(72%,420px);height:30px;margin:6px auto 20px;border:2px solid var(--g45);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+.screen-lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--g60);text-align:center;margin-top:6px}
+.seat-row{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:7px}
+.row-label{font-family:var(--font-mono);font-size:10px;color:var(--g60);width:16px;text-align:center;flex:none}
+.seat{width:38px;height:34px;border:1px solid var(--g45);background:transparent;color:var(--g72);font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;display:grid;place-items:center;cursor:pointer;border-radius:2px;padding:0;flex:none}
+.seat:hover:not(:disabled){border-color:var(--white);color:var(--white)}
+.seat.is-sel{background:var(--white);color:var(--black);border-color:var(--white);font-weight:700}
+.seat:disabled{background:repeating-linear-gradient(45deg,#000 0 4px,rgba(255,255,255,.16) 4px 8px);color:#5e5e5e;border-color:var(--g20);cursor:not-allowed}
+.seat:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g60)}
+.legend .li{display:inline-flex;align-items:center;gap:8px}
+.legend .sw{width:16px;height:14px;border:1px solid var(--g45);flex:none}
+.legend .sw.sel{background:var(--white);border-color:var(--white)}
+.legend .sw.taken{background:repeating-linear-gradient(45deg,#000 0 4px,rgba(255,255,255,.16) 4px 8px);border-color:var(--g20)}
+.panel{border:1px solid var(--g20);padding:22px;position:sticky;top:calc(var(--head-h) + 18px)}
+.panel h2{font-size:22px;margin-bottom:4px}
+.panel .mono.dim{margin-bottom:16px}
+.seat-list{list-style:none;margin:0 0 6px;padding:0}
+.seat-list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--g12);flex-wrap:wrap}
+.seat-id{font-family:var(--font-mono);font-weight:700;font-size:13px;width:38px;flex:none}
+.ttype{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}
+.ttype label{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--g84)}
+.ttype input[type="radio"]{appearance:none;-webkit-appearance:none;width:15px;height:15px;border:1px solid var(--g60);background:transparent;display:inline-grid;place-items:center;margin:0;border-radius:50%}
+.ttype input[type="radio"]:checked{background:var(--white);border-color:var(--white);box-shadow:inset 0 0 0 3px #000000}
+.ttype input[type="radio"]:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--g20);font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g84)}
+.sum-row .v{font-size:13px;color:var(--white)}
+.sum-total{border-top:1px solid var(--white)}
+.sum-total .k{font-size:11px}
+.sum-total .v{font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:.02em}
+.panel .btn{margin-top:16px}
+.limit-note{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g60);margin-top:10px}
+
+/* ---------- checkout ---------- */
+.checkout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:clamp(26px,4vw,56px);padding:34px 0 50px;align-items:start}
+.page-title{font-size:clamp(34px,5vw,64px);padding:34px 0 6px}
+.page-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g60);margin-bottom:26px}
+.form-card{border:1px solid var(--g20);padding:clamp(20px,3vw,32px)}
+.field{margin-bottom:24px}
+.field label{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g84);margin-bottom:8px}
+.field input{width:100%;background:#000000;border:1px solid var(--g45);color:var(--white);padding:14px 16px;font-size:16px;border-radius:0}
+.field input:hover{border-color:var(--g60)}
+.field input:focus-visible{border-color:var(--white);outline:3px solid var(--white);outline-offset:2px}
+.field input[aria-invalid="true"]{border-color:var(--white);box-shadow:inset 0 0 0 1px var(--white)}
+.field .help{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--g60);margin-top:8px;text-transform:uppercase}
+.field .err{display:flex;gap:10px;align-items:flex-start;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--white);margin-top:10px;text-transform:uppercase}
+.field .err .mark{flex:none;border:1px solid var(--white);width:18px;height:18px;display:grid;place-items:center;font-weight:700}
+.notice{border:1px dashed var(--g45);padding:16px 18px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g72);line-height:1.9;margin-top:8px}
+.notice b{color:var(--white)}
+.recap{border:1px solid var(--g20);padding:22px}
+.recap h2{font-size:20px;margin-bottom:14px}
+.recap .mono.dim{line-height:2}
+.recap-seats{list-style:none;margin:14px 0;padding:0}
+.recap-seats li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--g12);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- confirmation ---------- */
+.conf{max-width:780px;padding:40px 0 60px}
+.ref-block{background:var(--white);color:var(--black);padding:clamp(24px,4vw,44px);text-align:center}
+.ref-block .rb-k{font-family:var(--font-mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#3a3a3a;margin-bottom:14px}
+.ref{font-family:var(--font-mono);font-weight:700;font-size:clamp(21px,4.6vw,36px);letter-spacing:.12em;word-break:break-all}
+.ref-copy{margin-top:18px;background:#000;color:#fff;border:1px solid #000}
+.ref-copy:hover{background:#333;border-color:#333;color:#fff}
+.conf-details{border:1px solid var(--g20);padding:24px;margin-top:22px}
+.conf-details h2{font-size:22px;margin-bottom:12px}
+.conf-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.empty-state{border:1px solid var(--g20);padding:44px 28px;text-align:center;margin:40px 0}
+.empty-state h1{font-size:clamp(30px,5vw,52px);margin-bottom:14px}
+.empty-state p{color:var(--g84);max-width:52ch;margin:0 auto 22px}
+
+/* ---------- info / about ---------- */
+.info{max-width:860px;padding:34px 0 60px}
+.info h1{font-size:clamp(38px,6vw,76px);margin-bottom:18px}
+.info section{padding:30px 0;border-top:1px solid var(--g20)}
+.info h2{font-size:clamp(21px,2.6vw,28px);margin-bottom:12px}
+.info p{color:var(--g84);max-width:68ch}
+.kv{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:0 24px}
+.kv .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g60);padding:12px 0;border-bottom:1px solid var(--g12)}
+.kv .v{padding:12px 0;border-bottom:1px solid var(--g12);color:var(--g92)}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--g20);margin-top:30px}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:22px;padding:38px 0 52px}
+.foot-brand{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.24em;font-size:14px}
+.foot-note{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g60);max-width:56ch;line-height:2}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-links a{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g72);text-decoration:none}
+.foot-links a:hover{color:var(--white);text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .45s cubic-bezier(.2,.7,.3,1) both}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1120px){
+  .screening{grid-template-columns:84px 120px minmax(0,1fr) 170px;grid-template-areas:"t th m a" "t th m c"}
+  .sc-c{grid-column:2/-1;flex-direction:row;align-items:center;justify-content:flex-end;margin-top:6px}
+}
+@media (max-width:980px){
+  .film{grid-template-columns:1fr}
+  .film .poster-frame{max-width:340px}
+  .book,.checkout{grid-template-columns:1fr}
+  .panel{position:static}
+}
+@media (max-width:760px){
+  .screening{grid-template-columns:1fr 1fr;grid-template-areas:"t th" "m m" "a a" "c c";gap:18px}
+  .sc-th .poster-frame{width:100%;max-width:180px}
+  .sc-c{flex-direction:column;align-items:stretch;margin-top:0}
+  .sc-c .btn{width:100%}
+  .brand-sub{display:none}
+  .nav-dates{display:none}
+  .facts{gap:0 22px}
+  .kv{grid-template-columns:1fr}
+  .kv .v{border-bottom:1px solid var(--g12)}
+  .seat{width:40px;height:34px;font-size:10px}
+  .seat-row{gap:5px}
+}
+@media (max-width:400px){
+  .navlink{padding:12px 10px;letter-spacing:.1em}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head-in">
+    <a class="brand" href="#/programme" aria-label="Black Frame 2027 — home">
+      <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+        <rect x="6.5" y="6.5" width="7" height="7" fill="#ffffff"/>
+        <path d="M1 1 L5 5 M19 1 L15 5 M1 19 L5 15 M19 19 L15 15" stroke="#ffffff" stroke-width="1.2"/>
+      </svg>
+      <span>
+        <span class="brand-name">Black Frame</span><br>
+        <span class="brand-sub">North Quay Cinema</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <span class="nav-dates">17–19 Apr 2027</span>
+      <a class="navlink" href="#/programme" data-nav="programme">Programme</a>
+      <a class="navlink" href="#/info" data-nav="info">Venue & info</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="app"></div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand">Black Frame · North Quay Cinema</div>
+      <p class="foot-note">Three nights of shadow cinema · 17–19 April 2027 · The Vault (24 seats) & The Roof (18 seats).<br>
+      All booking on this site is a browser-only simulation — nothing is transmitted, charged or stored outside this device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#/programme">Programme</a>
+      <a href="#/info">Venue & info</a>
+      <a href="#/confirmation">Confirmation</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   BLACK FRAME 2027 — data, artwork and booking simulation
+   All visuals are generated in code as grayscale SVG.
+   ============================================================ */
+
+/* ---------- frozen festival data ---------- */
+var FESTIVAL = {
+  name: 'Black Frame',
+  datesLong: '17–19 April 2027',
+  datesShort: '17–19 APR 2027',
+  venue: 'North Quay Cinema',
+  fee: 1.5,
+  maxSeats: 4,
+  standard: 12,
+  student: 8
+};
+
+var SCREENS = {
+  Vault: { rows: ['A','B','C','D'], cols: 6, seats: 24 },
+  Roof:  { rows: ['A','B','C'],     cols: 6, seats: 18 }
+};
+
+var SCREENINGS = [
+  {
+    id: 'afterimage',
+    title: 'Afterimage',
+    day: '2027-04-17', dayLabel: 'Friday 17 April', dayShort: 'FRI 17 APR', dayCode: '17APR',
+    time: '18:00', doors: '17:40', screen: 'Vault', runtime: 92, available: 10,
+    credits: 'Mira Halvard', origin: 'Sweden, 2026', premiere: 'North Quay premiere',
+    tagline: 'Every frame she cleans shows her the same face.',
+    synopsis: [
+      'Elin works the night shift in the projection room of a repertory house that has stopped booking anything new. Her job is patient, invisible work: freezing damp, splicing leaders, coaxing an image back out of decay. Then the same unfamiliar face begins surfacing in the margins of three unrelated features — never the main action, always the edge of the frame, always one second before the cut.',
+      'Afterimage is a ghost story told in splices and sprocket holes, and a film about the labour that goes into keeping any image alive at all.'
+    ],
+    note: 'Printed one generation down from expired 16mm stock. The grain you see is the film\u2019s, not ours.'
+  },
+  {
+    id: 'outer-hours',
+    title: 'Outer Hours',
+    day: '2027-04-17', dayLabel: 'Friday 17 April', dayShort: 'FRI 17 APR', dayCode: '17APR',
+    time: '20:30', doors: '20:10', screen: 'Roof', runtime: 81, available: 0,
+    credits: 'O. Sandoval', origin: 'Spain, 2025', premiere: 'UK premiere',
+    tagline: 'The night shift broadcasts to no one. Tonight, someone answers.',
+    synopsis: [
+      'An engineer takes a summer contract at a decommissioned observatory, keeping a late-night radio channel alive for an audience of one: the sea. Outer Hours unfolds across a single eight-hour shift, in real time and in locked rooms, until a transmission arrives that the schedule does not account for.',
+      'A film of switches, dials and waits — the loneliest room in this year\u2019s programme, and the only one that made our programmer check the door behind her.'
+    ],
+    note: 'Sold out. Seats are counted at the moment this page is opened; no further seats are held for this screening.'
+  },
+  {
+    id: 'third-shift',
+    title: 'Third Shift',
+    day: '2027-04-18', dayLabel: 'Saturday 18 April', dayShort: 'SAT 18 APR', dayCode: '18APR',
+    time: '18:30', doors: '18:10', screen: 'Vault', runtime: 104, available: 7,
+    credits: 'Ana Petrescu', origin: 'UK, 2027', premiere: 'World premiere',
+    tagline: 'Sort the living. Fold the rest.',
+    synopsis: [
+      'The laundry of a coastal hospital runs hot all night: three women, four machines, and a backlog that never quite clears. They sort, they fold, they argue about what the day shift owes them. Then a coat comes through with its patient tag still attached, and the quiet contract of the shift starts to come loose.',
+      'Wry, warm and quietly devastating — and the closest thing to a comedy the festival has booked this year.'
+    ],
+    note: '104 minutes without interval. Vault doors close at 18:28 sharp; latecomers are seated at the house manager\u2019s discretion.'
+  },
+  {
+    id: 'cut-to-static',
+    title: 'Cut to Static',
+    day: '2027-04-18', dayLabel: 'Saturday 18 April', dayShort: 'SAT 18 APR', dayCode: '18APR',
+    time: '21:00', doors: '20:40', screen: 'Roof', runtime: 72, available: 4,
+    credits: 'D. Okonkwo', origin: 'UK, 2026', premiere: 'European premiere',
+    tagline: 'Ten minutes of a room nobody recognises, aired nightly at nine.',
+    synopsis: [
+      'A community access channel in a flooded river town begins receiving ten-minute transmissions it never broadcast: one room, one chair, no one in it, at 21:00 sharp, every night. Assembled from public-access detritus, pirate signal and a great deal of patience, Cut to Static is a found-footage chiller about the people who agree, for a fee, to keep watching.',
+      'The Roof\u2019s late slot is the only place in the festival where the house lights go all the way down.'
+    ],
+    note: 'Contains sustained strobing images and sudden loud noise. Not for the vertically exhausted.'
+  },
+  {
+    id: 'blue-notation',
+    title: 'Blue Notation',
+    day: '2027-04-19', dayLabel: 'Sunday 19 April', dayShort: 'SUN 19 APR', dayCode: '19APR',
+    time: '17:00', doors: '16:40', screen: 'Roof', runtime: 95, available: 5,
+    credits: 'Lena Marchetti', origin: 'Italy, 2026', premiere: 'North Quay premiere',
+    tagline: 'She can no longer hear the last note. She can still feel it.',
+    synopsis: [
+      'A concert pianist loses her hearing in the months before a one-off trio recording, and spends a season re-learning the music through her hands, the floorboards and the breath of the players around her. Blue Notation is named for the pencil marks she scored into her parts — the places where the writing gave up and memory took over.',
+      'The quietest 95 minutes of the weekend, and the only film in the programme with a standing invitation to close your eyes.'
+    ],
+    note: 'Recorded live to picture in rehearsal. House lights held at half for this screening.'
+  },
+  {
+    id: 'late-index',
+    title: 'Late Index',
+    day: '2027-04-19', dayLabel: 'Sunday 19 April', dayShort: 'SUN 19 APR', dayCode: '19APR',
+    time: '20:00', doors: '19:40', screen: 'Vault', runtime: 88, available: 2,
+    credits: 'Ilya Novak', origin: 'Czechia, 2026', premiere: 'UK premiere',
+    tagline: 'Digitise everything. Destroy the original.',
+    synopsis: [
+      'A clerk at a failing municipal archive is given one instruction for the card catalogue: scan, then destroy. Each card leads somewhere the index never intended — a room, a name, a date that keeps returning — and by the last reel the index appears to be reading her back.',
+      'A paper-dry mystery about the cost of keeping things, and the closing night of Black Frame 2027.'
+    ],
+    note: 'Two seats remain as we go to press. This is the Vault\u2019s last show of the festival.'
+  }
+];
+
+var DAYS = [
+  { key: 'all', label: 'All nights', short: 'ALL NIGHTS' },
+  { key: '2027-04-17', label: 'Friday 17 April', short: 'FRI 17 APR' },
+  { key: '2027-04-18', label: 'Saturday 18 April', short: 'SAT 18 APR' },
+  { key: '2027-04-19', label: 'Sunday 19 April', short: 'SUN 19 APR' }
+];
+
+/* ---------- small utilities ---------- */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return '&' + ({ '&':'amp', '<':'lt', '>':'gt', '"':'quot', "'":'#39' })[c] + ';';
+  });
+}
+function gbp(n){ return '\u00A3' + n.toFixed(2); }
+function hashStr(s){
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+var seq = 0;
+function uid(p){ return p + (++seq); }
+function announce(msg){
+  var live = $('#live');
+  live.textContent = '';
+  window.requestAnimationFrame(function(){ live.textContent = msg; });
+}
+function filmById(id){
+  for (var i = 0; i < SCREENINGS.length; i++) if (SCREENINGS[i].id === id) return SCREENINGS[i];
+  return null;
+}
+function seatIds(screen){
+  var cfg = SCREENS[screen], out = [];
+  cfg.rows.forEach(function(row){
+    for (var c = 1; c <= cfg.cols; c++) out.push(row + c);
+  });
+  return out;
+}
+var occCache = {};
+function takenSet(film){
+  if (occCache[film.id]) return occCache[film.id];
+  var ids = seatIds(film.screen);
+  var takenCount = ids.length - film.available;
+  var rnd = mulberry32(hashStr('seats-' + film.id));
+  var idx = ids.map(function(_, i){ return i; });
+  for (var i = idx.length - 1; i > 0; i--){
+    var j = Math.floor(rnd() * (i + 1));
+    var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+  }
+  var taken = {};
+  idx.slice(0, takenCount).forEach(function(i){ taken[ids[i]] = true; });
+  occCache[film.id] = taken;
+  return taken;
+}
+
+/* ============================================================
+   Code-drawn posters — grayscale SVG, one composition per film
+   ============================================================ */
+var FONT_MONO = '"Courier New",Courier,monospace';
+var FONT_TITLE_CSS = "font-family:'Arial Narrow','Liberation Sans Narrow','Helvetica Neue',Helvetica,Arial,sans-serif";
+var FONT_MONO_CSS = "font-family:'Courier New',Courier,monospace";
+
+function titleLines(title){
+  if (title.length <= 10) return [title];
+  var words = title.split(' ');
+  if (words.length < 2) return [title];
+  var mid = Math.ceil(words.length / 2);
+  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+}
+
+function halftoneDefs(u, ang){
+  var v = '<defs>'
+    + '<pattern id="' + u + '-dots" width="9" height="9" patternUnits="userSpaceOnUse">'
+    + '<circle cx="4.5" cy="4.5" r="2.9" fill="#ffffff"/></pattern>'
+    + '<linearGradient id="' + u + '-fade" x1="0" y1="0" x2="' + (ang[0]).toFixed(2) + '" y2="' + (ang[1]).toFixed(2) + '">'
+    + '<stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#000000"/>'
+    + '</linearGradient>'
+    + '<mask id="' + u + '-mask"><rect x="0" y="0" width="300" height="450" fill="url(#' + u + '-fade)"/></mask>'
+    + '</defs>';
+  return v;
+}
+function halftoneRect(u){
+  return '<rect x="0" y="0" width="300" height="450" fill="url(#' + u + '-dots)" mask="url(#' + u + '-mask)"/>';
+}
+function motifs(u, film){
+  var rnd = mulberry32(hashStr('art-' + film.id));
+  var s = '';
+  switch (film.id){
+    case 'afterimage':
+      s += '<circle cx="150" cy="176" r="104" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.7"/>'
+        +  '<circle cx="150" cy="176" r="72" fill="none" stroke="#ffffff" stroke-width="1.8"/>'
+        +  '<circle cx="150" cy="176" r="36" fill="#ffffff"/>'
+        +  '<circle cx="150" cy="176" r="15" fill="#000000"/>'
+        +  '<circle cx="150" cy="176" r="46" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.55"/>';
+      for (var i = 0; i < 26; i++){
+        var a = rnd() * Math.PI * 2, r = 118 + rnd() * 26;
+        s += '<circle cx="' + (150 + Math.cos(a) * r).toFixed(1) + '" cy="' + (176 + Math.sin(a) * r).toFixed(1) + '" r="' + (0.8 + rnd() * 1.8).toFixed(1) + '" fill="#ffffff" opacity="' + (0.25 + rnd() * 0.5).toFixed(2) + '"/>';
+      }
+      s += '<line x1="18" y1="332" x2="282" y2="332" stroke="#ffffff" stroke-width="1"/>'
+        +  '<line x1="18" y1="338" x2="282" y2="338" stroke="#ffffff" stroke-width="0.5" opacity="0.5"/>';
+      break;
+    case 'outer-hours':
+      var cx = 150, cy = 172, R = 86;
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#ffffff" stroke-width="2.2"/>'
+        +  '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R - 14) + '" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.5"/>';
+      for (var t = 0; t < 12; t++){
+        var ta = t * Math.PI / 6, big = (t % 3 === 0);
+        var r1 = big ? R - 12 : R - 6, r2 = R;
+        s += '<line x1="' + (cx + Math.cos(ta) * r1).toFixed(1) + '" y1="' + (cy + Math.sin(ta) * r1).toFixed(1) + '" x2="' + (cx + Math.cos(ta) * r2).toFixed(1) + '" y2="' + (cy + Math.sin(ta) * r2).toFixed(1) + '" stroke="#ffffff" stroke-width="' + (big ? 2.2 : 1) + '"/>';
+      }
+      var ha = (3 + 40 / 60) / 12 * Math.PI * 2 - Math.PI / 2;
+      var ma = 40 / 60 * Math.PI * 2 - Math.PI / 2;
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(ha) * 46).toFixed(1) + '" y2="' + (cy + Math.sin(ha) * 46).toFixed(1) + '" stroke="#ffffff" stroke-width="3"/>'
+        +  '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(ma) * 68).toFixed(1) + '" y2="' + (cy + Math.sin(ma) * 68).toFixed(1) + '" stroke="#ffffff" stroke-width="1.8"/>'
+        +  '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#ffffff"/>'
+        +  '<text x="300" y="0" style="' + FONT_MONO_CSS + '" font-size="26" fill="#ffffff" text-anchor="end" opacity="0.9" transform="translate(-242,214)">03:40</text>';
+      break;
+    case 'third-shift':
+      var bars = [
+        { x: 26, y: 148, w: 248, h: 30, f: 'solid' },
+        { x: 34, y: 188, w: 190, h: 30, f: 'mid' },
+        { x: 26, y: 228, w: 248, h: 30, f: 'line' },
+        { x: 44, y: 268, w: 140, h: 30, f: 'line' }
+      ];
+      bars.forEach(function(b, i){
+        if (b.f === 'solid') s += '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" fill="#ffffff"/>';
+        else if (b.f === 'mid') s += '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" fill="#ffffff" opacity="0.4"/>';
+        else s += '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" fill="none" stroke="#ffffff" stroke-width="1.2"/>';
+      });
+      for (var k = 0; k < 9; k++){
+        var sx = 30 + k * 28 + (rnd() - 0.5) * 8;
+        s += '<rect x="' + sx.toFixed(1) + '" y="' + (104 + (k % 3) * 8).toFixed(1) + '" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="1" opacity="' + (0.35 + rnd() * 0.5).toFixed(2) + '"/>';
+      }
+      break;
+    case 'cut-to-static':
+      var x0 = 22, wdt = 256, n = 13;
+      for (var b = 0; b < n; b++){
+        var bw = 6 + rnd() * 14;
+        var bh = 130 + rnd() * 120;
+        var bx = x0 + (wdt / n) * b + rnd() * 4;
+        var fill = rnd() > 0.45 ? '#ffffff' : 'none';
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (330 - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + fill + '" opacity="' + (fill === '#ffffff' ? (0.35 + rnd() * 0.6).toFixed(2) : '0.5') + '" stroke="' + (fill === '#ffffff' ? 'none' : '#ffffff') + '" stroke-width="0.8"/>';
+      }
+      for (var sl = 0; sl < 16; sl++){
+        var ly = 336 + sl * 7;
+        s += '<line x1="22" y1="' + ly + '" x2="278" y2="' + ly + '" stroke="#ffffff" stroke-width="' + (0.4 + rnd() * 0.7).toFixed(2) + '" opacity="' + (0.15 + rnd() * 0.4).toFixed(2) + '"/>';
+      }
+      s += '<rect x="22" y="120" width="256" height="256" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.6"/>';
+      break;
+    case 'blue-notation':
+      for (var st = 0; st < 5; st++){
+        var yy = 138 + st * 20;
+        s += '<line x1="34" y1="' + yy + '" x2="266" y2="' + yy + '" stroke="#ffffff" stroke-width="1" opacity="' + (0.4 + st * 0.08).toFixed(2) + '"/>';
+      }
+      var notes = [
+        { x: 58,  y: 158, sq: false }, { x: 96,  y: 118, sq: false }, { x: 134, y: 178, sq: true },
+        { x: 172, y: 138, sq: false }, { x: 210, y: 198, sq: false }, { x: 238, y: 128, sq: false }
+      ];
+      notes.forEach(function(nt, i){
+        s += '<line x1="' + (nt.x - 10) + '" y1="' + (nt.y + 9) + '" x2="' + (nt.x + 10) + '" y2="' + (nt.y + 9) + '" stroke="#ffffff" stroke-width="1.6"/>';
+        if (nt.sq) s += '<rect x="' + (nt.x - 8) + '" y="' + (nt.y - 8) + '" width="16" height="16" fill="#ffffff"/>';
+        else s += '<ellipse cx="' + nt.x + '" cy="' + nt.y + '" rx="8" ry="6" fill="#ffffff" transform="rotate(-18 ' + nt.x + ' ' + nt.y + ')"/>';
+        if (i < notes.length - 1){
+          s += '<line x1="' + (nt.x + 6) + '" y1="' + (nt.y - 12) + '" x2="' + (nt.x + 6) + '" y2="' + (nt.y - 44) + '" stroke="#ffffff" stroke-width="1.4"/>';
+        }
+      });
+      s += '<path d="M34 118 L34 232" stroke="#ffffff" stroke-width="2"/>'
+        +  '<path d="M266 122 q14 26 0 52 q14 26 0 52" fill="none" stroke="#ffffff" stroke-width="2"/>';
+      break;
+    case 'late-index':
+      s += '<rect x="36" y="116" width="228" height="214" fill="none" stroke="#ffffff" stroke-width="1.4"/>';
+      for (var ln = 0; ln < 12; ln++){
+        var lw = 130 + rnd() * 78;
+        var lx = 52;
+        s += '<line x1="' + lx + '" y1="' + (146 + ln * 15) + '" x2="' + (lx + lw).toFixed(0) + '" y2="' + (146 + ln * 15) + '" stroke="#ffffff" stroke-width="0.9" opacity="' + (0.8 - ln * 0.03).toFixed(2) + '"/>';
+        s += '<rect x="' + (232 - (10 + rnd() * 16)).toFixed(0) + '" y="' + (140 + ln * 15) + '" width="' + (10 + rnd() * 18).toFixed(0) + '" height="4" fill="#ffffff" opacity="0.85"/>';
+      }
+      s += '<path d="M264 116 L264 132 L248 116 Z" fill="#ffffff"/>'
+        +  '<g transform="rotate(-9 196 320)"><rect x="140" y="306" width="112" height="30" fill="none" stroke="#ffffff" stroke-width="1.6"/>'
+        +  '<text x="196" y="326" style="' + FONT_MONO_CSS + '" font-size="13" letter-spacing="2" fill="#ffffff" text-anchor="middle">DESTROYED</text></g>';
+      break;
+  }
+  return s;
+}
+/* Poster typography is fitted by measuring real glyph widths, so titles
+   never overflow the 300x450 viewBox whatever font actually renders. */
+var FONT_DISPLAY_TITLE = '"Arial Narrow","Liberation Sans Narrow","Helvetica Neue",Helvetica,Arial,sans-serif';
+var titleFsCache = {};
+var measureSvg = null, measureText = null;
+function fitFs(text, maxW){
+  if(titleFsCache[text] != null) return titleFsCache[text];
+  if(!measureSvg){
+    measureSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    measureSvg.setAttribute('viewBox', '0 0 600 120');
+    measureSvg.setAttribute('aria-hidden', 'true');
+    measureSvg.style.position = 'absolute';
+    measureSvg.style.left = '-10000px';
+    measureSvg.style.top = '0';
+    measureSvg.style.visibility = 'hidden';
+    measureSvg.style.pointerEvents = 'none';
+    measureText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    measureText.setAttribute('x', '0');
+    measureText.setAttribute('y', '60');
+    measureText.setAttribute('font-family', FONT_DISPLAY_TITLE);
+    measureText.setAttribute('font-weight', '800');
+    measureText.setAttribute('letter-spacing', '1');
+    measureSvg.appendChild(measureText);
+    document.body.appendChild(measureSvg);
+  }
+  measureText.textContent = text;
+  var lo = 18, hi = 62, best = 18;
+  for(var i = 0; i < 16; i++){
+    var mid = (lo + hi) / 2;
+    measureText.setAttribute('font-size', String(mid));
+    if(measureText.getComputedTextLength() <= maxW){ best = mid; lo = mid; }
+    else { hi = mid; }
+  }
+  titleFsCache[text] = Math.min(Math.floor(best), 56);
+  return titleFsCache[text];
+}
+function posterSVG(film, opts){
+  opts = opts || {};
+  var u = uid('poster');
+  var dark = [0.85, 0.15], lines = titleLines(film.title);
+  var titleFs = 56;
+  lines.forEach(function(line){
+    titleFs = Math.min(titleFs, fitFs(line.toUpperCase(), 266));
+  });
+  var focus = { 'afterimage':[1,0.2], 'outer-hours':[0.2,1], 'third-shift':[1,0.6],
+                'cut-to-static':[0.1,0.9], 'blue-notation':[0.9,0.1], 'late-index':[0.5,1] }[film.id] || dark;
+  var svg = '<svg class="poster" viewBox="0 0 300 450" preserveAspectRatio="xMidYMid meet"'
+    + (opts.decorative ? ' aria-hidden="true" focusable="false"' : ' role="img" aria-label="Black Frame 2027 poster for ' + esc(film.title) + '"')
+    + '>'
+    + '<rect x="0" y="0" width="300" height="450" fill="#000000"/>'
+    + halftoneDefs(u, focus)
+    + halftoneRect(u)
+    + motifs(u, film)
+    + '<g style="' + FONT_MONO_CSS + '" fill="#ffffff">'
+    + '<text x="22" y="34" font-size="11" letter-spacing="3">BLACK FRAME 2027</text>'
+    + '<text x="278" y="34" font-size="9" letter-spacing="1.5" text-anchor="end" opacity="0.75">' + esc(film.origin.toUpperCase()) + '</text>'
+    + '</g>';
+  lines.forEach(function(line, i){
+    var y = lines.length > 1 ? 382 + i * 40 : 372;
+    svg += '<text x="22" y="' + y + '" style="' + FONT_TITLE_CSS + '" font-size="' + titleFs + '" font-weight="800" letter-spacing="1" fill="#ffffff">' + esc(line.toUpperCase()) + '</text>';
+  });
+  svg += '<text x="22" y="' + (lines.length > 1 ? 428 : 410) + '" style="' + FONT_MONO_CSS + '" font-size="11" letter-spacing="2" textLength="256" lengthAdjust="spacingAndGlyphs" fill="#ffffff" opacity="0.85">'
+    + esc(film.dayShort + ' · ' + film.time + ' · ' + film.screen.toUpperCase() + ' · ' + film.runtime + ' MIN') + '</text>'
+    + '<path d="M8 8 h14 M8 8 v14 M292 8 h-14 M292 8 v14 M8 442 h14 M8 442 v-14 M292 442 h-14 M292 442 v-14" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.8"/>'
+    + '</svg>';
+  return svg;
+}
+function halftoneStrip(){
+  var u = uid('strip');
+  return '<svg class="htstrip" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+    + '<defs><pattern id="' + u + '-d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="3" fill="#ffffff"/></pattern>'
+    + '<linearGradient id="' + u + '-g" x1="0" y1="0" x2="1" y2="0">'
+    + '<stop offset="0" stop-color="#000000"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#000000"/></linearGradient>'
+    + '<mask id="' + u + '-m"><rect width="1200" height="26" fill="url(#' + u + '-g)"/></mask></defs>'
+    + '<rect width="1200" height="26" fill="url(#' + u + '-d)" mask="url(#' + u + '-m)"/></svg>';
+}
+
+/* ============================================================
+   State, storage and router
+   ============================================================ */
+var LS_KEY = 'blackframe.confirmation.v1';
+var SS_KEY = 'blackframe.draft.v1';
+var state = { day: 'all', draft: null, confirmation: null };
+
+function loadConfirmation(){
+  try { var raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : null; } catch(e){ return null; }
+}
+function saveConfirmation(c){ try { localStorage.setItem(LS_KEY, JSON.stringify(c)); } catch(e){} }
+function clearConfirmation(){ try { localStorage.removeItem(LS_KEY); } catch(e){} }
+function loadDraft(){
+  try {
+    var raw = sessionStorage.getItem(SS_KEY);
+    if(!raw) return null;
+    var d = JSON.parse(raw);
+    if(!d || !filmById(d.filmId) || !Array.isArray(d.seats)) return null;
+    return d;
+  } catch(e){ return null; }
+}
+function saveDraft(d){
+  try {
+    if(d && d.seats.length) sessionStorage.setItem(SS_KEY, JSON.stringify(d));
+    else sessionStorage.removeItem(SS_KEY);
+  } catch(e){}
+}
+
+function routeParts(){
+  var raw = location.hash.replace(/^#/, '');
+  return raw.split('/').filter(Boolean);
+}
+function setNav(page){
+  document.querySelectorAll('.navlink[data-nav]').forEach(function(a){
+    if(a.getAttribute('data-nav') === page) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+function focusMain(){
+  var h = $('#app h1');
+  if(h){ h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+}
+var lastKey = '';
+var firstRenderDone = false;
+function render(){
+  var parts = routeParts();
+  var page = parts[0] || 'programme';
+  var key = page + '/' + (parts[1] || '');
+  var html = '', title = 'Black Frame 2027 — North Quay Cinema, 17–19 April';
+  if(page === 'programme'){
+    html = viewProgramme(parts[1]); title = 'Programme — Black Frame 2027';
+  } else if(page === 'film'){
+    var f = filmById(parts[1]);
+    if(f){ html = viewFilm(f); title = f.title + ' — Black Frame 2027'; }
+    else { html = viewNotFound('Screening not found'); title = 'Not found — Black Frame 2027'; }
+  } else if(page === 'book'){
+    var bf = filmById(parts[1]);
+    if(bf){ html = viewBooking(bf); title = 'Book seats — ' + bf.title + ' — Black Frame 2027'; }
+    else { html = viewNotFound('Screening not found'); title = 'Not found — Black Frame 2027'; }
+  } else if(page === 'checkout'){
+    html = viewCheckout(); title = 'Checkout — Black Frame 2027';
+  } else if(page === 'confirmation'){
+    html = viewConfirmation(); title = 'Confirmation — Black Frame 2027';
+  } else if(page === 'info'){
+    html = viewInfo(); title = 'Venue & info — Black Frame 2027';
+  } else {
+    html = viewNotFound('Page not found'); title = 'Not found — Black Frame 2027';
+  }
+  $('#app').innerHTML = html;
+  document.title = title;
+  setNav(page === 'film' || page === 'book' || page === 'confirmation' ? 'programme' : page);
+  if(key !== lastKey){
+    if(firstRenderDone){ focusMain(); window.scrollTo(0, 0); }
+    firstRenderDone = true;
+  }
+  lastKey = key;
+}
+
+/* ============================================================
+   Programme browser
+   ============================================================ */
+function validDay(key){
+  return DAYS.some(function(d){ return d.key === key; });
+}
+function availCells(film){
+  var cap = SCREENS[film.screen].seats, cells = '';
+  for(var i = 0; i < cap; i++) cells += '<span class="seatblk' + (i < film.available ? '' : ' empty') + '"></span>';
+  return '<div class="sc-avail" aria-hidden="true">' + cells + '</div>';
+}
+function availLabel(film){
+  var cap = SCREENS[film.screen].seats;
+  if(film.available === 0) return '<span class="avail-label"><b>SOLD OUT</b> — 0 OF ' + cap + ' SEATS LEFT</span>';
+  return '<span class="avail-label"><b>' + film.available + '</b> OF ' + cap + ' SEATS LEFT</span>';
+}
+function soldoutMark(){
+  return '<span class="soldout-tag"><span class="bar hatch"></span><span>SOLD OUT</span></span>';
+}
+function screeningRow(film){
+  var cap = SCREENS[film.screen].seats;
+  var bookBtn = film.available > 0
+    ? '<a class="btn btn-solid btn-sm" href="#/book/' + film.id + '">Book seats</a>'
+    : '<button class="btn btn-sm" type="button" disabled aria-disabled="true">Sold out — no seats</button>';
+  return '<article class="screening rise">'
+    + '<div class="sc-t"><div class="sc-day">' + esc(film.dayShort) + '</div><div class="sc-time">' + esc(film.time) + '</div></div>'
+    + '<div class="sc-th"><div class="poster-frame">' + posterSVG(film, { decorative: true }) + '</div></div>'
+    + '<div class="sc-m">'
+    +   '<h3><a href="#/film/' + film.id + '">' + esc(film.title) + '</a></h3>'
+    +   '<p class="sc-tag">' + esc(film.tagline) + '</p>'
+    +   '<p class="sc-meta">' + esc(film.screen) + ' · ' + film.runtime + ' min · ' + esc(film.credits) + ' · ' + esc(film.origin) + ' · ' + esc(film.premiere) + '</p>'
+    +   '<p class="sc-syn">' + esc(film.synopsis[0]) + '</p>'
+    + '</div>'
+    + '<div class="sc-a">' + (film.available === 0 ? soldoutMark() : '') + availCells(film) + availLabel(film)
+    +   '<div class="sc-meta" style="margin-top:8px">Doors ' + esc(film.doors) + '</div>'
+    + '</div>'
+    + '<div class="sc-c"><a class="btn btn-sm" href="#/film/' + film.id + '">Details</a>' + bookBtn + '</div>'
+    + '</article>';
+}
+function dayGroup(dayDef, items){
+  if(!items.length) return '';
+  var doors = items.map(function(f){ return f.doors; }).join(' & ');
+  return '<section class="day-group">'
+    + '<div class="sec-head"><h2 class="display">' + esc(dayDef.label) + '</h2>'
+    + '<span class="sec-count">' + items.length + (items.length === 1 ? ' screening' : ' screenings') + ' · doors ' + esc(doors) + '</span></div>'
+    + '<div class="screenings">' + items.map(screeningRow).join('') + '</div>'
+    + '</section>';
+}
+function listHTML(dayKey){
+  var groups = '';
+  if(dayKey === 'all'){
+    DAYS.filter(function(d){ return d.key !== 'all'; }).forEach(function(d){
+      groups += dayGroup(d, SCREENINGS.filter(function(f){ return f.day === d.key; }));
+    });
+  } else {
+    var d = DAYS.filter(function(x){ return x.key === dayKey; })[0];
+    groups = dayGroup(d, SCREENINGS.filter(function(f){ return f.day === dayKey; }));
+  }
+  return groups || '<div class="empty-state"><h1 class="display">No screenings</h1><p>Nothing is scheduled for this night yet. Try another date.</p><a class="btn" href="#/programme">All nights</a></div>';
+}
+function chipsHTML(current){
+  return DAYS.map(function(d){
+    return '<button type="button" class="chip" data-action="day" data-day="' + d.key + '" aria-pressed="' + (d.key === current ? 'true' : 'false') + '">' + esc(d.short) + '</button>';
+  }).join('');
+}
+function countText(dayKey){
+  var n = SCREENINGS.filter(function(f){ return dayKey === 'all' || f.day === dayKey; }).length;
+  var where = dayKey === 'all' ? 'across the three nights' : 'on ' + DAYS.filter(function(d){ return d.key === dayKey; })[0].label;
+  return n + (n === 1 ? ' screening' : ' screenings') + ' ' + where;
+}
+function viewProgramme(dayKey){
+  if(!validDay(dayKey)) dayKey = 'all';
+  state.day = dayKey;
+  return '<section class="hero">'
+    + '<div class="wrap">'
+    + '<p class="eyebrow">' + esc(FESTIVAL.venue) + ' · ' + esc(FESTIVAL.datesLong) + ' · third edition</p>'
+    + '<h1 class="display"><span class="row1">Black</span><span class="row2">Frame</span></h1>'
+    + '<p class="hero-lede">Three nights of films that work in the dark. Six features, two screens, forty-two seats a night — and nothing on this programme we would keep in the light. <em>One copy, one projector, one room.</em></p>'
+    + halftoneStrip()
+    + '<div class="facts">'
+    +   '<div class="fact"><div class="fact-v">6 features</div><div class="fact-k">3 nights · 17–19 April</div></div>'
+    +   '<div class="fact"><div class="fact-v">42 seats / night</div><div class="fact-k">Vault 24 · Roof 18</div></div>'
+    +   '<div class="fact"><div class="fact-v">£12 / £8</div><div class="fact-k">Standard / student</div></div>'
+    +   '<div class="fact"><div class="fact-v">£1.50 fee</div><div class="fact-k">Per order · max 4 seats</div></div>'
+    +   '<div class="fact"><div class="fact-v">Simulation</div><div class="fact-k">Browser-only booking</div></div>'
+    + '</div>'
+    + '</div>'
+    + '</section>'
+    + '<div class="wrap">'
+    + '<div class="sec-head"><h2 class="display">The programme</h2><span class="sec-count" id="prog-count">' + esc(countText(dayKey)) + '</span></div>'
+    + '<div class="chips" role="group" aria-label="Filter programme by night">' + chipsHTML(dayKey) + '</div>'
+    + '<div id="prog-list">' + listHTML(dayKey) + '</div>'
+    + '</div>';
+}
+
+/* ============================================================
+   Screening detail
+   ============================================================ */
+function viewFilm(film){
+  var cap = SCREENS[film.screen].seats;
+  var booking = '';
+  if(film.available > 0){
+    booking = '<div class="cta-box">'
+      + '<span class="cta-txt"><b>' + film.available + ' of ' + cap + ' seats left</b><br>' + esc(film.dayShort) + ' · ' + esc(film.time) + ' · doors ' + esc(film.doors) + '</span>'
+      + '<a class="btn btn-solid" href="#/book/' + film.id + '">Book seats — £' + FESTIVAL.standard + ' standard · £' + FESTIVAL.student + ' student</a>'
+      + '</div>';
+  } else {
+    booking = '<div class="soldout-box">'
+      + '<span class="so-lbl"><span class="so-bar hatch"></span><span class="so-txt">SOLD OUT</span></span>'
+      + '<p>This screening has no seats left. Availability is counted when this page is opened; we hold no returns line and no waiting list.</p>'
+      + '<a class="btn" href="#/programme">See the rest of the programme</a>'
+      + '</div>';
+  }
+  var others = SCREENINGS.filter(function(f){ return f.day === film.day && f.id !== film.id; });
+  var also = '';
+  if(others.length){
+    also = '<div class="also"><p class="mono dim">Also on ' + esc(film.dayLabel) + '</p><ul class="recap-seats">'
+      + others.map(function(o){
+          return '<li><a class="tlink" href="#/film/' + o.id + '">' + esc(o.title) + '</a><span class="mono dim">' + esc(o.time) + ' · ' + esc(o.screen) + ' · ' + (o.available > 0 ? o.available + ' left' : 'sold out') + '</span></li>';
+        }).join('')
+      + '</ul></div>';
+  }
+  return '<div class="wrap">'
+    + '<p class="film-back"><a class="tlink" href="#/programme">&larr; The programme</a></p>'
+    + '<div class="film">'
+    +   '<div class="poster-frame">' + posterSVG(film, { decorative: false }) + '</div>'
+    +   '<div>'
+    +     '<h1 class="display">' + esc(film.title) + '</h1>'
+    +     '<p class="film-tag">' + esc(film.tagline) + '</p>'
+    +     '<div class="meta-rows">'
+    +       metaRow('Screening', film.dayLabel + ', ' + film.time)
+    +       metaRow('Doors', film.doors)
+    +       metaRow('Screen', film.screen + ' (' + cap + ' seats)')
+    +       metaRow('Runtime', film.runtime + ' min')
+    +       metaRow('Availability', film.available === 0 ? 'Sold out — 0 of ' + cap + ' seats left' : film.available + ' of ' + cap + ' seats left')
+    +       metaRow('Director', film.credits)
+    +       metaRow('Country / year', film.origin)
+    +       metaRow('Premiere', film.premiere)
+    +     '</div>'
+    +     '<div class="film-body">' + film.synopsis.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') + '</div>'
+    +     '<div class="note"><div class="note-k">Programme note</div><p>' + esc(film.note) + '</p></div>'
+    +     booking
+    +     also
+    +   '</div>'
+    + '</div>'
+    + '</div>';
+}
+function metaRow(k, v){
+  return '<div class="meta-row"><span class="meta-k">' + esc(k) + '</span><span class="meta-v">' + esc(v) + '</span></div>';
+}
+
+function viewNotFound(msg){
+  return '<div class="wrap"><div class="empty-state">'
+    + '<h1 class="display">' + esc(msg) + '</h1>'
+    + '<p>The link you followed does not match a screening or a page in this site. The programme below is the place to start.</p>'
+    + '<div class="conf-actions" style="justify-content:center">'
+    + '<a class="btn btn-solid" href="#/programme">The programme</a>'
+    + '<a class="btn" href="#/info">Venue & info</a></div>'
+    + '</div></div>';
+}
+
+/* ============================================================
+   Booking — seat map and ticket selector
+   ============================================================ */
+function currentFilm(){
+  var parts = routeParts();
+  if(parts[0] === 'book') return filmById(parts[1]);
+  return null;
+}
+function seatCmp(a, b){
+  if(a.seat[0] !== b.seat[0]) return a.seat[0] < b.seat[0] ? -1 : 1;
+  return parseInt(a.seat.slice(1), 10) - parseInt(b.seat.slice(1), 10);
+}
+function orderTotals(d){
+  var sub = 0;
+  d.seats.forEach(function(s){ sub += s.type === 'student' ? FESTIVAL.student : FESTIVAL.standard; });
+  return { sub: sub, fee: FESTIVAL.fee, total: sub + FESTIVAL.fee };
+}
+function seatMapHTML(film){
+  var taken = takenSet(film);
+  var cfg = SCREENS[film.screen];
+  var rows = cfg.rows.map(function(r){
+    var btns = '';
+    for(var c = 1; c <= cfg.cols; c++){
+      var id = r + c;
+      var isTaken = !!taken[id];
+      var sel = state.draft.seats.some(function(s){ return s.seat === id; });
+      var cls = 'seat' + (isTaken ? ' is-taken' : '') + (sel ? ' is-sel' : '');
+      var label = 'Seat ' + id + (isTaken ? ' — occupied' : (sel ? ' — selected' : ' — available'));
+      btns += '<button type="button" class="' + cls + '" data-action="seat" data-seat="' + id + '"'
+        + (isTaken ? ' disabled aria-disabled="true"' : '') + ' aria-pressed="' + (sel ? 'true' : 'false') + '"'
+        + ' aria-label="' + label + '">' + id + '</button>';
+    }
+    return '<div class="seat-row" role="group" aria-label="Row ' + r + '"><span class="row-label" aria-hidden="true">' + r + '</span>' + btns + '</div>';
+  }).join('');
+  return '<div class="seatmap">'
+    + '<div class="screen-arc" aria-hidden="true"></div>'
+    + '<div class="screen-lbl">The ' + esc(film.screen) + ' — screen</div>'
+    + rows
+    + '<div class="legend">'
+    +   '<span class="li"><span class="sw"></span>Available</span>'
+    +   '<span class="li"><span class="sw sel"></span>Selected</span>'
+    +   '<span class="li"><span class="sw taken"></span>Occupied</span>'
+    +   '<span class="li">Up to ' + FESTIVAL.maxSeats + ' seats per order</span>'
+    + '</div>'
+    + '</div>';
+}
+function seatListHTML(){
+  var d = state.draft;
+  if(!d.seats.length){
+    return '<li class="mono dim" style="border:0;padding:14px 0">No seats selected yet. Choose from the seat map.</li>';
+  }
+  return d.seats.slice().sort(seatCmp).map(function(s){
+    var price = s.type === 'student' ? FESTIVAL.student : FESTIVAL.standard;
+    return '<li>'
+      + '<span class="seat-id">' + esc(s.seat) + '</span>'
+      + '<span class="mono dim" data-seat-price="' + esc(s.seat) + '">' + gbp(price) + '</span>'
+      + '<span class="ttype" role="radiogroup" aria-label="Ticket type for seat ' + esc(s.seat) + '">'
+      +   '<label><input type="radio" name="ttype-' + esc(s.seat) + '" value="standard"' + (s.type === 'standard' ? ' checked' : '') + '> Standard</label>'
+      +   '<label><input type="radio" name="ttype-' + esc(s.seat) + '" value="student"' + (s.type === 'student' ? ' checked' : '') + '> Student</label>'
+      + '</span>'
+      + '<button type="button" class="linkbtn" data-action="remove-seat" data-seat="' + esc(s.seat) + '">Remove</button>'
+      + '</li>';
+  }).join('');
+}
+function summaryHTML(){
+  var d = state.draft, t = orderTotals(d);
+  return '<div class="sum-row"><span class="k">Subtotal — ' + d.seats.length + (d.seats.length === 1 ? ' seat' : ' seats') + '</span><span class="v">' + gbp(t.sub) + '</span></div>'
+    + '<div class="sum-row"><span class="k">Booking fee</span><span class="v">' + gbp(t.fee) + '</span></div>'
+    + '<div class="sum-row sum-total"><span class="k">Total due</span><span class="v">' + gbp(t.total) + '</span></div>';
+}
+function continueHTML(){
+  var d = state.draft;
+  if(d.seats.length){
+    return '<a class="btn btn-solid btn-wide" href="#/checkout">Continue to checkout</a>';
+  }
+  return '<button class="btn btn-wide" type="button" disabled aria-disabled="true">Select seats to continue</button>';
+}
+function viewBooking(film){
+  if(!state.draft || state.draft.filmId !== film.id){
+    state.draft = { filmId: film.id, seats: [] };
+    saveDraft(null);
+  }
+  var cap = SCREENS[film.screen].seats;
+  var soldBanner = '';
+  if(film.available === 0){
+    soldBanner = '<div class="soldout-box" style="max-width:none;margin:22px 0 0">'
+      + '<span class="so-lbl"><span class="so-bar hatch"></span><span class="so-txt">SOLD OUT</span></span>'
+      + '<p>This screening has no seats left — every seat below is occupied and cannot be selected. Availability is counted when this page is opened; no returns line is held.</p>'
+      + '</div>';
+  }
+  return '<div class="wrap">'
+    + '<p class="film-back"><a class="tlink" href="#/film/' + film.id + '">&larr; ' + esc(film.title) + ' — details</a></p>'
+    + '<div class="book-head"><h1 class="display">Book seats</h1>'
+    + '<p class="page-sub">' + esc(film.title) + ' · ' + esc(film.dayShort) + ' ' + esc(film.time) + ' · The ' + esc(film.screen) + ' · ' + film.runtime + ' min · '
+    + (film.available === 0 ? 'sold out' : film.available + ' of ' + cap + ' seats left') + '</p></div>'
+    + soldBanner
+    + '<div class="book">'
+    +   '<div>' + seatMapHTML(film) + '</div>'
+    +   '<aside class="panel" aria-label="Your order">'
+    +     '<h2 class="display">Your order</h2>'
+    +     '<p class="mono dim">' + esc(film.dayShort) + ' ' + esc(film.time) + ' · up to ' + FESTIVAL.maxSeats + ' seats · £' + FESTIVAL.standard + ' standard · £' + FESTIVAL.student + ' student</p>'
+    +     '<ul class="seat-list" id="seat-list">' + seatListHTML() + '</ul>'
+    +     '<div id="sum" aria-live="polite">' + summaryHTML() + '</div>'
+    +     '<div id="continue-wrap">' + continueHTML() + '</div>'
+    +     '<p class="limit-note" id="limit-note"' + (state.draft.seats.length < FESTIVAL.maxSeats ? ' hidden' : '') + '>Maximum ' + FESTIVAL.maxSeats + ' seats per order — remove a seat to choose another.</p>'
+    +     '<p class="limit-note">Prices and availability are frozen for this demonstration.</p>'
+    +   '</aside>'
+    + '</div>'
+    + '</div>';
+}
+function refreshBooking(){
+  var film = currentFilm();
+  if(!film) return;
+  var d = state.draft;
+  document.querySelectorAll('.seat[data-seat]').forEach(function(btn){
+    var id = btn.getAttribute('data-seat');
+    var sel = d.seats.some(function(s){ return s.seat === id; });
+    btn.classList.toggle('is-sel', sel);
+    btn.setAttribute('aria-pressed', sel ? 'true' : 'false');
+    btn.setAttribute('aria-label', 'Seat ' + id + (sel ? ' — selected' : ' — available'));
+  });
+  var list = $('#seat-list');
+  if(list) list.innerHTML = seatListHTML();
+  var sum = $('#sum');
+  if(sum) sum.innerHTML = summaryHTML();
+  var cw = $('#continue-wrap');
+  if(cw) cw.innerHTML = continueHTML();
+  var ln = $('#limit-note');
+  if(ln) ln.hidden = d.seats.length < FESTIVAL.maxSeats;
+}
+function toggleSeat(id){
+  var d = state.draft;
+  if(!d) return;
+  var has = d.seats.some(function(s){ return s.seat === id; });
+  if(has){
+    d.seats = d.seats.filter(function(s){ return s.seat !== id; });
+    announce('Seat ' + id + ' removed. ' + d.seats.length + ' of ' + FESTIVAL.maxSeats + ' seats selected.');
+  } else {
+    if(d.seats.length >= FESTIVAL.maxSeats){
+      announce('Order limit reached — a maximum of ' + FESTIVAL.maxSeats + ' seats per order. Remove a seat first.');
+      return;
+    }
+    d.seats.push({ seat: id, type: 'standard' });
+    announce('Seat ' + id + ' selected, standard ' + gbp(FESTIVAL.standard) + '. ' + d.seats.length + ' of ' + FESTIVAL.maxSeats + ' seats selected.');
+  }
+  saveDraft(d);
+  refreshBooking();
+}
+function removeSeat(id){
+  var d = state.draft;
+  if(!d) return;
+  d.seats = d.seats.filter(function(s){ return s.seat !== id; });
+  saveDraft(d);
+  refreshBooking();
+  announce('Seat ' + id + ' removed. ' + d.seats.length + ' of ' + FESTIVAL.maxSeats + ' seats selected.');
+  var btn = document.querySelector('.seat[data-seat="' + id + '"]');
+  if(btn) btn.focus();
+}
+
+/* ============================================================
+   Checkout — validated simulation
+   ============================================================ */
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function checkoutEmpty(){
+  return '<div class="wrap"><div class="empty-state">'
+    + '<h1 class="display">No seats selected</h1>'
+    + '<p>Your order is empty. Choose seats on a screening that still has availability, then return here.</p>'
+    + '<div class="conf-actions" style="justify-content:center"><a class="btn btn-solid" href="#/programme">Browse the programme</a></div>'
+    + '</div></div>';
+}
+function recapHTML(){
+  var d = state.draft, film = filmById(d.filmId), t = orderTotals(d);
+  return '<div class="recap">'
+    + '<h2 class="display">' + esc(film.title) + '</h2>'
+    + '<p class="mono dim">' + esc(film.dayLabel) + ' ' + esc(film.time) + '<br>The ' + esc(film.screen) + ' · ' + film.runtime + ' min</p>'
+    + '<ul class="recap-seats">' + d.seats.slice().sort(seatCmp).map(function(s){
+        return '<li><span>' + esc(s.seat) + ' · ' + (s.type === 'student' ? 'Student' : 'Standard') + '</span><span>' + gbp(s.type === 'student' ? FESTIVAL.student : FESTIVAL.standard) + '</span></li>';
+      }).join('') + '</ul>'
+    + '<div class="sum-row"><span class="k">Subtotal</span><span class="v">' + gbp(t.sub) + '</span></div>'
+    + '<div class="sum-row"><span class="k">Booking fee</span><span class="v">' + gbp(t.fee) + '</span></div>'
+    + '<div class="sum-row sum-total"><span class="k">Total due</span><span class="v">' + gbp(t.total) + '</span></div>'
+    + '</div>';
+}
+function viewCheckout(){
+  if(!state.draft || !state.draft.seats.length) return checkoutEmpty();
+  var t = orderTotals(state.draft);
+  return '<div class="wrap">'
+    + '<h1 class="page-title display">Checkout</h1>'
+    + '<p class="page-sub">Simulation only — no payment is taken and nothing leaves this browser</p>'
+    + '<div class="checkout">'
+    +   '<form class="form-card" id="checkout-form" novalidate>'
+    +     '<div class="field">'
+    +       '<label for="ck-name">Full name</label>'
+    +       '<input id="ck-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="ck-name-help err-name">'
+    +       '<p class="help" id="ck-name-help">The name this simulated booking is held under.</p>'
+    +       '<p class="err" id="err-name" hidden><span class="mark" aria-hidden="true">!</span><span>Enter the name this booking should be held under (at least 2 characters).</span></p>'
+    +     '</div>'
+    +     '<div class="field">'
+    +       '<label for="ck-email">Email address</label>'
+    +       '<input id="ck-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="ck-email-help err-email">'
+    +       '<p class="help" id="ck-email-help">Shapes your reference number. No email is sent and nothing is stored outside this browser.</p>'
+    +       '<p class="err" id="err-email" hidden><span class="mark" aria-hidden="true">!</span><span>Enter a valid email address, for example name@example.com.</span></p>'
+    +     '</div>'
+    +     '<div class="notice"><b>Read this before confirming.</b> Black Frame 2027 is a demonstration festival site. This checkout is a browser-only simulation: your name and email are used to generate a reference number inside this page, and are never transmitted, saved to any server, or charged. Seats already taken on the seat map cannot be selected twice.</div>'
+    +     '<button class="btn btn-solid btn-wide" type="submit" id="ck-submit" style="margin-top:20px">Confirm booking · ' + gbp(t.total) + '</button>'
+    +   '</form>'
+    +   recapHTML()
+    + '</div>'
+    + '</div>';
+}
+function showFieldError(input, errEl, show){
+  input.setAttribute('aria-invalid', show ? 'true' : 'false');
+  errEl.hidden = !show;
+}
+function validateCheckout(){
+  var name = $('#ck-name'), email = $('#ck-email');
+  var nameErr = $('#err-name'), emailErr = $('#err-email');
+  var ok = true, firstBad = null;
+  var nameOk = name.value.trim().length >= 2;
+  var emailOk = EMAIL_RE.test(email.value.trim());
+  showFieldError(name, nameErr, !nameOk);
+  showFieldError(email, emailErr, !emailOk);
+  if(!nameOk){ ok = false; firstBad = firstBad || name; }
+  if(!emailOk){ ok = false; firstBad = firstBad || email; }
+  if(!ok){
+    firstBad.focus();
+    announce((!nameOk && !emailOk ? '2 fields need attention' : '1 field needs attention') + '. Check the highlighted fields.');
+  }
+  return ok ? { name: name.value.trim(), email: email.value.trim() } : null;
+}
+function makeRef(film){
+  var letters = film.title.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
+  var hex = Math.floor(Math.random() * 65536).toString(16).toUpperCase();
+  while(hex.length < 4) hex = '0' + hex;
+  return 'BF-' + film.dayCode + '-' + letters + '-' + hex;
+}
+function reserveBooking(){
+  var d = state.draft;
+  if(!d || !d.seats.length) return;
+  var vals = validateCheckout();
+  if(!vals) return;
+  var btn = $('#ck-submit');
+  if(btn){ btn.disabled = true; btn.textContent = 'Reserving seats…'; }
+  window.setTimeout(function(){
+    var film = filmById(d.filmId);
+    var t = orderTotals(d);
+    var conf = {
+      ref: makeRef(film), filmId: film.id, filmTitle: film.title,
+      dayLabel: film.dayLabel, time: film.time, screen: film.screen, runtime: film.runtime,
+      seats: d.seats.slice().sort(seatCmp).map(function(s){
+        return { seat: s.seat, type: s.type, price: s.type === 'student' ? FESTIVAL.student : FESTIVAL.standard };
+      }),
+      subtotal: t.sub, fee: t.fee, total: t.total,
+      name: vals.name, email: vals.email,
+      createdAt: new Date().toISOString()
+    };
+    state.confirmation = conf;
+    saveConfirmation(conf);
+    state.draft = null;
+    saveDraft(null);
+    location.hash = '#/confirmation';
+    announce('Booking simulated. Your reference is ' + conf.ref + '.');
+  }, 420);
+}
+
+/* ============================================================
+   Confirmation
+   ============================================================ */
+function viewConfirmation(){
+  var c = state.confirmation;
+  if(!c){
+    return '<div class="wrap"><div class="empty-state conf">'
+      + '<h1 class="display">No booking on file</h1>'
+      + '<p>There is no simulated confirmation saved in this browser. Complete a booking, or open the programme to start one.</p>'
+      + '<div class="conf-actions" style="justify-content:center"><a class="btn btn-solid" href="#/programme">The programme</a><a class="btn" href="#/info">Venue & info</a></div>'
+      + '</div></div>';
+  }
+  return '<div class="wrap"><div class="conf">'
+    + '<div class="ref-block invert">'
+    +   '<p class="rb-k">Simulated booking · browser only · no payment taken</p>'
+    +   '<p class="ref">' + esc(c.ref) + '</p>'
+    +   '<button type="button" class="btn ref-copy" data-action="copy-ref">Copy reference</button>'
+    + '</div>'
+    + '<div class="conf-details">'
+    +   '<h2 class="display">What you booked</h2>'
+    +   '<div class="meta-rows">'
+    +     metaRow('Film', c.filmTitle)
+    +     metaRow('Screening', c.dayLabel + ', ' + c.time)
+    +     metaRow('Screen', c.screen + ' (' + c.runtime + ' min)')
+    +     metaRow('Seats', c.seats.map(function(s){ return s.seat + ' — ' + (s.type === 'student' ? 'student' : 'standard'); }).join(', '))
+    +     metaRow('Held under', c.name)
+    +     metaRow('Email', c.email)
+    +     metaRow('Subtotal', gbp(c.subtotal))
+    +     metaRow('Booking fee', gbp(c.fee))
+    +     metaRow('Total', gbp(c.total))
+    +     metaRow('Reference', c.ref)
+    +   '</div>'
+    +   '<div class="notice" style="margin-top:18px"><b>This is a browser-only simulation.</b> The reference above was generated inside this page and saved to this browser\u2019s local storage only. No seat was actually reserved, no payment was taken, no email was sent, and nothing was transmitted anywhere. It survives a reload of this page on this device, and disappears if you clear it below or clear site data.</div>'
+    +   '<div class="conf-actions">'
+    +     '<a class="btn btn-solid" href="#/programme">Back to the programme</a>'
+    +     '<a class="btn" href="#/book/' + c.filmId + '">Book again for this film</a>'
+    +     '<button type="button" class="btn" data-action="clear-conf">Clear this confirmation</button>'
+    +   '</div>'
+    + '</div>'
+    + '</div></div>';
+}
+function copyRef(btn){
+  var ref = state.confirmation && state.confirmation.ref;
+  if(!ref) return;
+  function done(ok){
+    announce(ok ? 'Reference ' + ref + ' copied.' : 'Could not copy — select the reference text manually.');
+    btn.textContent = ok ? 'Copied' : 'Copy failed';
+  }
+  function fallback(){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = ref; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done(ok);
+    }catch(err){ done(false); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ref).then(function(){ done(true); }, fallback);
+  } else fallback();
+}
+function clearConf(){
+  clearConfirmation();
+  state.confirmation = null;
+  render();
+  announce('Saved confirmation cleared. No simulated booking remains in this browser.');
+}
+
+/* ============================================================
+   Venue & info
+   ============================================================ */
+function infoRow(k, v){
+  return '<div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div>';
+}
+function viewInfo(){
+  return '<div class="wrap"><div class="info">'
+    + '<h1 class="display">Venue & info</h1>'
+    + '<p class="page-sub" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g60)">Black Frame 2027 · North Quay Cinema · 17–19 April</p>'
+    + '<section><h2 class="display">The festival</h2>'
+    + '<p>Black Frame is North Quay Cinema\u2019s three-night festival of shadow cinema, programmed by the venue\u2019s volunteer film group. Six features, two screens, and a deliberate shortage of seats: every screening in this edition is a single copy on a single projector, in a room small enough to hear the projector think.</p>'
+    + '<p>We programme for the dark — films that use grain, negative space and long waits as material rather than effect. The programme runs Friday to Sunday, 17 to 19 April 2027, and every screening opens its doors fifteen minutes before the stated time.</p></section>'
+    + '<section><h2 class="display">The venue</h2><div class="kv">'
+    +   infoRow('Venue', 'North Quay Cinema, North Quay')
+    +   infoRow('The Vault', '24 seats · downstairs')
+    +   infoRow('The Roof', '18 seats · reached by lift')
+    +   infoRow('Access', 'Step-free to both screens; the Roof is reached by lift. Captioned performances are not offered this edition.')
+    +   infoRow('Doors', 'Fifteen minutes before each screening')
+    +   infoRow('Latecomers', 'Seated at the house manager\u2019s discretion')
+    + '</div></section>'
+    + '<section><h2 class="display">Tickets and fees</h2><div class="kv">'
+    +   infoRow('Standard ticket', '£12.00')
+    +   infoRow('Student ticket', '£8.00 — valid student ID shown at the door')
+    +   infoRow('Booking fee', '£1.50 per order, whatever the number of seats')
+    +   infoRow('Order limit', 'Four seats maximum per order')
+    +   infoRow('Availability', 'Counted when a page is opened and frozen for this demonstration')
+    + '</div></section>'
+    + '<section><h2 class="display">About this site</h2>'
+    + '<p>This is a single, self-contained page: no server, no build step, no network requests, no external fonts or media. Every poster, halftone and diagram on the site is drawn in code as grayscale SVG.</p>'
+    + '<p>All booking is a browser-only simulation. Your name and email are used to generate a reference number inside the page and are saved to this device\u2019s local storage only. Nothing is transmitted, charged, or stored on any server, and clearing the confirmation removes it completely.</p>'
+    + '<div class="conf-actions" style="margin-top:6px"><a class="btn btn-solid" href="#/programme">Browse the programme</a></div>'
+    + '</section>'
+    + '</div></div>';
+}
+
+/* ============================================================
+   Events and boot
+   ============================================================ */
+function onClick(e){
+  var el = e.target.closest('[data-action]');
+  if(!el) return;
+  var action = el.getAttribute('data-action');
+  if(action === 'day'){
+    setDay(el.getAttribute('data-day'));
+    el.focus();
+  } else if(action === 'seat'){
+    var film = currentFilm();
+    if(film) toggleSeat(el.getAttribute('data-seat'));
+  } else if(action === 'remove-seat'){
+    removeSeat(el.getAttribute('data-seat'));
+  } else if(action === 'copy-ref'){
+    copyRef(el);
+  } else if(action === 'clear-conf'){
+    clearConf();
+  }
+}
+function setDay(key){
+  if(!validDay(key)) key = 'all';
+  state.day = key;
+  document.querySelectorAll('.chip[data-action="day"]').forEach(function(chip){
+    chip.setAttribute('aria-pressed', chip.getAttribute('data-day') === key ? 'true' : 'false');
+  });
+  var list = $('#prog-list');
+  if(list) list.innerHTML = listHTML(key);
+  var cnt = $('#prog-count');
+  if(cnt) cnt.textContent = countText(key);
+  try { history.replaceState(null, '', '#/programme' + (key === 'all' ? '' : '/' + key)); } catch(err){}
+  announce(countText(key) + ' shown.');
+}
+function onChange(e){
+  var t = e.target;
+  if(t.name && t.name.indexOf('ttype-') === 0){
+    var seat = t.name.slice('ttype-'.length);
+    var d = state.draft;
+    if(!d) return;
+    var s = d.seats.filter(function(x){ return x.seat === seat; })[0];
+    if(!s) return;
+    s.type = t.value;
+    saveDraft(d);
+    var price = s.type === 'student' ? FESTIVAL.student : FESTIVAL.standard;
+    var priceEl = document.querySelector('[data-seat-price="' + seat + '"]');
+    if(priceEl) priceEl.textContent = gbp(price);
+    var sum = $('#sum');
+    if(sum) sum.innerHTML = summaryHTML();
+    announce('Seat ' + seat + ' set to ' + (s.type === 'student' ? 'student' : 'standard') + ', ' + gbp(price) + '.');
+  }
+}
+function onSubmit(e){
+  var form = e.target;
+  if(form && form.id === 'checkout-form'){
+    e.preventDefault();
+    reserveBooking();
+  }
+}
+function init(){
+  state.confirmation = loadConfirmation();
+  state.draft = loadDraft();
+  window.addEventListener('hashchange', render);
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  document.addEventListener('submit', onSubmit);
+  render();
+}
+init();
+})();
+</script>
+</body>
+</html>
