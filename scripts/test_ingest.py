@@ -8,7 +8,7 @@ import json
 class Intake(unittest.TestCase):
     def test_catalog(self):
         rows = catalog(Path("prompts"))
-        self.assertEqual(len(rows), 100)
+        self.assertEqual(len(rows), 10)
         for p in rows:
             self.assertIn(f"**{p['number']:03d}__MODEL_SLUG__HARNESS_SLUG__RUN_DATE__v1**", p["prompt"])
             self.assertIn(f'"prompt": "{p["id"]}"', p["prompt"])
@@ -19,7 +19,7 @@ class Intake(unittest.TestCase):
             root = Path(t)
             runs = root / "runs"
             runs.mkdir()
-            ids = {"001-monochrome-photography-portfolio", "002-monochrome-architecture-studio"}
+            ids = {"001-festival-screenings", "002-museum-inventions"}
             meta = {"schema_version":1,"model":"test-model","harness":"test","date":"2026-11-30","version":1,"entry":"index.html","prompt":sorted(ids)[0]}
             for i, pid in enumerate(sorted(ids)):
                 meta["prompt"] = pid
@@ -67,7 +67,7 @@ class Intake(unittest.TestCase):
             root = Path(tmp)
             runs = root / "runs"
             runs.mkdir()
-            pid = "001-monochrome-photography-portfolio"
+            pid = "001-festival-screenings"
             prefix = "001__recovered-test__opencode__2026-11-30__v1"
             meta = {"schema_version":1,"model":"recovered-test","harness":"opencode",
                     "date":"2026-11-30","version":1,"entry":"index.html","prompt":pid}
@@ -98,7 +98,7 @@ class Intake(unittest.TestCase):
             root = Path(t)
             runs = root / "runs"
             runs.mkdir()
-            pid = "001-monochrome-photography-portfolio"
+            pid = "001-festival-screenings"
             meta = {"schema_version":1,"model":"hydrogen-thinking","harness":"gemini-chat",
                     "date":"2026-11-30","version":1,"entry":"index.html","prompt":pid}
             archive = root / "old-label.zip"
@@ -131,7 +131,7 @@ class Intake(unittest.TestCase):
             inbox = root / "inbox"
             rejected = inbox / "rejected"
             rejected.mkdir(parents=True)
-            ids = {"001-monochrome-photography-portfolio", "002-monochrome-architecture-studio"}
+            ids = {"001-festival-screenings", "002-museum-inventions"}
             for i, encoding in enumerate(("utf-8-sig", "utf-16")):
                 pid = sorted(ids)[i]
                 meta = {"schema_version":1,"model":"test-model","harness":"dsh",

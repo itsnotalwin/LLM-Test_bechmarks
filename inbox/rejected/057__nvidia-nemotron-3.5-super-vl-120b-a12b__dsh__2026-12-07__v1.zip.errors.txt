@@ -1,1 +1,0 @@
-ZIP must contain exactly one project meta.json

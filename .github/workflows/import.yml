@@ -78,6 +78,12 @@ jobs:
           python scripts/validate.py
       - name: Test dashboard in Chromium
         run: python scripts/browser_smoke.py
+      - name: Preserve genuine current dashboard screenshots
+        run: |
+          test -s _evidence/dashboard.png
+          test -s _evidence/dashboard-mobile.png
+          cp _evidence/dashboard.png SCREENSHOT.png
+          cp _evidence/dashboard-mobile.png SCREENSHOT-MOBILE.png
       - uses: actions/upload-artifact@v4
         with:
           name: dashboard-browser-evidence
@@ -86,7 +92,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- inbox runs previews data/catalog.json
+          git add -A -- inbox runs previews data/catalog.json SCREENSHOT.png SCREENSHOT-MOBILE.png
           if ! git diff --cached --quiet; then
             git commit -m "Import Test Bench ZIPs and rebuild catalog"
             git push origin HEAD:main

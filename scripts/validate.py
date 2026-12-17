@@ -11,11 +11,12 @@ def main():
         if not run.is_dir():
             continue
         for p in run.iterdir():
-            if p.is_dir() and p.name in ids:
+            if p.is_dir():
+                assert p.name in ids, "orphan/retired challenge still present: " + p.name
                 name, pid, _ = metadata(p, ids)
                 assert name == run.name and pid == p.name, "misrouted project"
     assert read(runs / "index.json")["runs"] == build_index(runs, ids), "index stale"
-    print("100 canonical prompts and run index validated")
+    print("10 canonical prompts and run index validated")
 
 if __name__ == "__main__":
     main()

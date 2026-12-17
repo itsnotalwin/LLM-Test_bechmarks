@@ -1,1 +1,0 @@
-unsafe ZIP entry: 021-css-pure-css-illustration/src/.gitkeep

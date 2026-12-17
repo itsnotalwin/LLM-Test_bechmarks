@@ -1,5 +1,5 @@
 # Import scripts
-Ingest validates metadata and safely extracts ZIPs; builds the catalog from prompts and run index from runs. Validate checks both derived files. make_zip packages one project. Run `python -m unittest discover -s scripts -p 'test_*.py' -v`, then ingest and validate.
+Ingest validates metadata and safely extracts ZIPs; builds the Core 10 catalog from exactly ten canonical briefs and the run index from active runs. Shared creative/runtime/submission sections must match byte-for-byte across challenges. Historical 100-suite inputs were retired on the approved 2026-12-17 reset; never resurrect old challenge IDs. Validate checks both derived files. make_zip packages one project. Run `python -m unittest discover -s scripts -p 'test_*.py' -v`, then ingest and validate, plus `scripts/browser_smoke.py` with Chromium.
 
 `data/rubric.json` defines scorecard v2 (12 named 0–10 axes, half-point steps). Ingest validates modern and legacy score exports, preserves old values, derives titles from HTML without executing it, and indexes modern averages only. `browser_smoke.py` exercises cards, direct tabs, scorecards and comparisons in a temporary fixture.
 

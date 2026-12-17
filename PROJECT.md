@@ -1,6 +1,9 @@
-# Test Bench
-100 canonical numbered Markdown challenges; generated data/catalog.json and runs/index.json power dashboard.html. Standard-library Python intake and GitHub Actions publish. Preserve original prompts and imported results. See README and scripts/CONTEXT.md.
+# TEST-BENCH · Core 10
 
-UI: dashboard.html and dashboard.css, monochrome sidebar. Harness is an independent run dimension; provide coverage, filters and comparison without merging model/harness outcomes.
+**Active suite:** ten original, strictly monochrome, one-shot browser challenges (001–010). Distinct from its sibling `itsnotalwin/modelbench`. Every model receives a verbatim brief; the **shared sections are byte-identical** across tasks, while frozen business inputs and acceptance walkthroughs measure different capabilities. See `prompts/CONTEXT.md` and `SCORING.md`.
 
-Canonical Gemini harness (2026-12-01): `gemini-web` (Neon), with `gemini-chat` an accepted alias. Do not merge model scores; only the harness label is unified.
+**Reset authorised 2026-12-17:** the previous 100 prompts, imported runs, ratings and derived previews/rejections are retired from the main-branch workspace. The original files remain recoverable through Git history. New active catalogue and run index start with 10 prompts and 0 submissions. This is not a rewrite of historical benchmark outcomes.
+
+**Architecture:** `scripts/ingest.py` validates prompts and imports ZIPs into immutable `runs/`; `scripts/validate.py` checks generated `data/catalog.json` and `runs/index.json`. `dashboard.html` + `dashboard.css` serve the existing monochrome sidebar with 12 axes (0–10) and independent harness coverage. `.github/workflows/import.yml` runs tests, captures genuine screenshots and publishes GitHub Pages.
+
+**Verify:** `python -m unittest discover -s scripts -p 'test_*.py' -v`, `python scripts/ingest.py`, `python scripts/validate.py`, and `python scripts/browser_smoke.py` in an environment with Chromium. This documentation cannot substitute for successful CI and rendered evidence.

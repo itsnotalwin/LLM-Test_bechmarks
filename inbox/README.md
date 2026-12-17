@@ -1,6 +1,3 @@
-# Inbox
-Upload one project ZIP per challenge here. Score exports use `<run>.scores.json`. Rejected submissions and explanations remain under `rejected/`.
+# Fresh Core 10 submissions
 
-ZIPs from Windows with backslash member paths are now normalized safely by the importer. Previously rejected valid originals may be re-queued once; an already imported model/harness/date/version/challenge is intentionally rejected rather than overwritten. Original rejected evidence is retained until recovery can be verified.
-
-Three Windows-separator submissions (Beam Free, Nemotron 3.5 Super VL, Particle 1) imported successfully on 2026-11-30, with genuine screenshots and entries in `runs/index.json`. Original ZIPs and historical error reports moved from `rejected/` into `recovered/`, not discarded. GPT-5.6 Sol remains under rejected as a duplicate already represented by an accepted run.
+Upload a ZIP containing one finished project folder with `index.html`, `meta.json` and local dependencies only. Use the **new** prompt ID (`001-festival-screenings` through `010-procedural-paper-city`) in metadata; old 100-suite prompt IDs are not accepted. Organizer score exports use `<run>.scores.json` and the existing 12-axis rubric v2. The importer routes by metadata, never ZIP filename. A rejected ZIP stays under `inbox/rejected/` with an actionable error. The previous suite's historical submissions and rejections were retired from active main on 2026-12-17 and remain recoverable in Git history.

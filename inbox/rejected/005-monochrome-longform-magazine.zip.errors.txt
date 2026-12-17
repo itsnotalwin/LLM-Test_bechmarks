@@ -1,1 +1,0 @@
-unsafe ZIP entry: 005-monochrome-longform-magazine/src/.gitkeep

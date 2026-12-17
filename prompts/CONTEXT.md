@@ -1,2 +1,3 @@
-# Canonical prompts
-The 100 numbered Markdown briefs own the challenge requirements and submission contracts. Folder names use the three-digit prompt number, actual model/harness slugs, UTC date and fixed v1; exact prompt ID lives in meta.json. `scripts/ingest.py` generates data/catalog.json; all 100 briefs must pass catalog validation.
+# Core 10 canonical challenge briefs
+
+Exactly 10 numbered standalone prompts, each built from the same section order, verbatim creative/runtime clauses and submission contract; only task-specific client data, deliverables and acceptance tests vary. `scripts/ingest.py` derives the public `data/catalog.json` and validates these rules. Never customize a brief per model. Changing the suite requires a versioned reset with matching run data; consult `SCORING.md` and `PROJECT.md`.

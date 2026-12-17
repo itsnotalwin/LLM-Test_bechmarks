@@ -40,6 +40,18 @@ def write(p, obj):
 
 def catalog(directory):
     rows = []
+    shared = None
+    expected_headings = (
+        "Client brief", "Fixed inputs", "Required deliverable", "Creative ownership",
+        "Runtime, design and accessibility", "Acceptance walkthrough",
+        "Submission contract — mandatory",
+    )
+    def section(body, title):
+        match = re.search(r"(?ms)^## " + re.escape(title) + r"\n(.*?)(?=^## |\Z)", body)
+        if not match or not match.group(1).strip():
+            raise ValueError("missing or empty Core 10 section: " + title)
+        return match.group(1).strip()
+
     for p in sorted(directory.glob("[0-9][0-9][0-9]-*.md")):
         if not PID_RE.fullmatch(p.stem):
             raise ValueError("invalid prompt filename: " + p.name)
@@ -49,10 +61,30 @@ def catalog(directory):
         if (body.count("## Submission contract — mandatory") != 1
             or expected not in body or f'"prompt": "{p.stem}"' not in body):
             raise ValueError("missing or mismatched submission contract: " + p.name)
+        headings = tuple(re.findall(r"(?m)^## (.+)$", body))
+        if headings != expected_headings:
+            raise ValueError("nonstandard Core 10 prompt sections: " + p.name)
+        # Each model gets the SAME shared instructions, modified only for the task-specific
+        # brief/fixed inputs/deliverable/acceptance; packaging differs only in prompt ID.
+        creative, runtime = (section(body, "Creative ownership"),
+                             section(body, "Runtime, design and accessibility"))
+        submission = section(body, "Submission contract — mandatory")
+        normalized = (creative, runtime,
+                      submission.replace(p.stem, "PROMPT_ID")
+                                .replace(number + "__MODEL_SLUG", "NNN__MODEL_SLUG"))
+        if shared is None:
+            shared = normalized
+        elif shared != normalized:
+            raise ValueError("shared Core 10 contract differs: " + p.name)
+        if "STRICTLY MONOCHROME" not in runtime or "390×844" not in runtime:
+            raise ValueError("missing monochrome or standard viewport contract: " + p.name)
+        heading = re.search(r"(?m)^# " + re.escape(number) + r" · (.+)$", body)
+        if not heading:
+            raise ValueError("missing or mismatched challenge title: " + p.name)
         rows.append({"id": p.stem, "number": int(number), "category": category,
-                     "title": title.replace("-", " ").title(), "prompt": body})
-    if [p["number"] for p in rows] != list(range(1, 101)):
-        raise ValueError("expected exactly prompts 001 through 100")
+                     "title": heading.group(1).strip(), "prompt": body})
+    if [p["number"] for p in rows] != list(range(1, 11)):
+        raise ValueError("expected exactly prompts 001 through 010")
     return rows
 
 def safe_extract(path, dest):
@@ -99,7 +131,7 @@ def metadata(source, ids):
     if type(version) is not int or not 1 <= version <= 999:
         raise ValueError("version must be a positive integer up to 999")
     if not isinstance(pid, str) or pid not in ids:
-        raise ValueError("unknown prompt: use its exact 001-... through 100-... ID")
+        raise ValueError("unknown prompt: use its exact 001-... through 010-... ID")
     if m.get("entry") != "index.html" or not (source / "index.html").is_file():
         raise ValueError("index.html must be at project root")
     if "scores" in m or (source / "scores.json").exists():
