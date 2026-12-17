@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Black Frame: a three-night independent film festival at North Quay Cinema, 17 to 19 April 2027.">
+<title>Black Frame</title>
+<style>
+:root{color-scheme:dark;--w:#fff;--k:#000;--g1:#111;--g3:#333;--g4:#6b6b6b;--g5:#a3a3a3;--g6:#d6d6d6;--serif:Didot,"Bodoni 72","Bodoni MT","Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--k);color:var(--g6);font:17px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+body{min-height:100vh}
+a,a:visited{color:var(--w)}
+::selection{background:var(--w);color:var(--k)}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--w);outline-offset:3px}
+h1:focus,main:focus{outline:none}
+button,input,output{font:inherit;color:var(--w)}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:12px;top:12px;background:var(--w);color:var(--k);padding:10px 14px;z-index:9}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding:14px clamp(16px,4vw,48px);border-bottom:1px solid var(--g3)}
+.mark{font:400 24px/1 var(--serif);color:var(--w);text-decoration:none;letter-spacing:.03em}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;color:var(--g5);min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{color:var(--w);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+main{padding:0 clamp(16px,4vw,48px) 72px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--w);line-height:.95;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(44px,9vw,128px);margin:32px 0 22px;overflow-wrap:break-word}
+h2{font-size:clamp(32px,4.6vw,60px);margin:56px 0 18px}
+h3{font-size:clamp(24px,2.6vw,36px)}
+p{max-width:62ch;margin:0 0 16px}
+.lede{font:300 clamp(22px,2.6vw,32px)/1.25 var(--serif);color:var(--w);max-width:24ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;background:var(--w);color:var(--k);border:1px solid var(--w);font:600 15px var(--sans);text-decoration:none;cursor:pointer;letter-spacing:.02em}
+.btn:visited{color:var(--k)}
+.btn.line{background:transparent;color:var(--w)}
+.btn.line:visited{color:var(--w)}
+.btn:disabled{background:var(--g3);border-color:var(--g3);color:var(--g5);cursor:not-allowed}
+.row-btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-top:12px}
+.frame{position:relative;aspect-ratio:3/4;border:1px solid var(--g4);overflow:hidden;max-width:460px}
+.frame svg,.poster svg,.thumb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--k);border:1px solid var(--g3)}
+.poster .t{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 16px;background:linear-gradient(transparent,#000 72%)}
+.poster .t small{display:block;font:400 14px/1.3 var(--sans);color:var(--g5);margin-bottom:6px}
+.poster .t b{display:block;font:400 clamp(26px,3.4vw,44px)/.95 var(--serif);color:var(--w)}
+.days{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--g3)}
+.days a{display:block;padding:22px 18px 22px 0;border-bottom:1px solid var(--g3);text-decoration:none;min-height:48px}
+.days a:hover strong{text-decoration:underline;text-underline-offset:6px}
+.days strong{display:block;font:400 clamp(28px,3.2vw,42px)/1.05 var(--serif);color:var(--w)}
+.days span{color:var(--g5);font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 4px}
+.filters a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--g4);color:var(--g6);text-decoration:none}
+.filters a[aria-current=true]{background:var(--w);color:var(--k);border-color:var(--w)}
+.day h2{margin:40px 0 0;padding-bottom:12px;border-bottom:1px solid var(--g3);font-size:clamp(26px,3.2vw,44px)}
+.list,.plain{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--g3)}
+.list a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 22px;align-items:center;padding:16px 0;text-decoration:none;min-height:48px}
+.list a:hover h3{text-decoration:underline;text-underline-offset:6px}
+.thumb{width:72px;aspect-ratio:3/4;position:relative;overflow:hidden;border:1px solid var(--g3)}
+.meta{font-size:15px;color:var(--g5)}
+.meta time{color:var(--g6)}
+.stat{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:flex-end}
+.tag{display:inline-block;padding:3px 9px;border:1px solid var(--g5);font:600 13px var(--sans);color:var(--w);white-space:nowrap}
+.tag.lim{background:var(--g5);color:var(--k);border-color:var(--g5)}
+.tag.sold{border-color:var(--g4);background:repeating-linear-gradient(45deg,#333 0 2px,#000 2px 8px)}
+.seats{font-size:15px;color:var(--g5);white-space:nowrap}
+.crumb{font-size:15px;margin:20px 0 0}
+.detail{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:8px}
+.detail>div:first-child{max-width:480px}
+.detail h1{font-size:clamp(40px,6vw,88px);margin:0 0 20px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;margin:0 0 20px;font-size:16px}
+dt{color:var(--g5)}
+dd{margin:0;color:var(--w);overflow-wrap:anywhere}
+.grid{display:flex;flex-wrap:wrap;gap:6px;max-width:460px;margin:14px 0 12px}
+.grid i{display:block;width:16px;height:16px;border:1px solid var(--g5)}
+.grid i.t{background:var(--g4);border-color:var(--g4)}
+.ticket{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--g3)}
+.ticket strong{display:block;color:var(--w);font-weight:600}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;background:transparent;border:1px solid var(--g5);font-size:22px;cursor:pointer}
+.step output{min-width:44px;text-align:center;font:600 20px var(--mono)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:24px 0 4px;font-size:16px;align-items:baseline}
+.tot{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);color:var(--w)}
+.sum .tot{padding-top:10px;border-top:1px solid var(--g5)}
+.note{font-size:14px;color:var(--g5)}
+.msg{min-height:1.5em;color:var(--w);font-size:15px}
+.plain li{padding:10px 0;border-bottom:1px solid var(--g3)}
+label{display:block;font-weight:600;color:var(--w);margin:22px 0 6px}
+input{width:100%;max-width:480px;min-height:48px;padding:10px 12px;background:var(--g1);border:1px solid var(--g5);border-radius:0;caret-color:var(--w)}
+input::placeholder{color:var(--g4)}
+input[aria-invalid=true]{border:2px solid var(--w)}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--g1) inset;-webkit-text-fill-color:var(--w);caret-color:var(--w)}
+.err{display:block;color:var(--w);font-size:14px;margin-top:6px;min-height:0}
+.err:not(:empty)::before{content:"Error: "}
+.errs{border:2px solid var(--w);padding:14px 16px;margin:0 0 20px;max-width:480px}
+.errs ul{margin:8px 0 0;padding-left:20px}
+.ref{font:600 clamp(20px,3vw,30px)/1.2 var(--mono);letter-spacing:.08em;color:var(--w);border:1px solid var(--g5);padding:14px 18px;display:inline-block;margin:8px 0 22px;overflow-wrap:anywhere}
+footer{padding:28px clamp(16px,4vw,48px) 36px;border-top:1px solid var(--g3);font-size:14px;color:var(--g5)}
+footer p{color:var(--g5);margin:0 0 8px}
+footer button{min-height:44px;padding:8px 16px;background:transparent;border:1px solid var(--g5);cursor:pointer;margin-top:6px}
+@media (max-width:820px){.hero,.detail{grid-template-columns:1fr}.frame{max-width:420px}}
+@media (max-width:560px){.list a{grid-template-columns:56px minmax(0,1fr)}.thumb{width:56px}.stat{grid-column:2;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="#/">Black Frame</a>
+  <nav aria-label="Main">
+    <a href="#/programme" data-p="programme">Programme</a>
+    <a href="#/about" data-p="about">About</a>
+    <a href="#/confirmation" data-p="confirmation">Last booking</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer>
+  <p>North Quay Cinema, 17 to 19 April 2027, Vault and Roof screens.</p>
+  <p>Booking on this site is a local simulation. No payment is taken and no personal data is sent anywhere.</p>
+  <button type="button" id="reset">Reset simulation</button>
+  <p id="status" role="status"></p>
+</footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),main=$('main');
+const KEY='black-frame-sim-v1',MAX=4,FEE=1.5,PRICE={standard:12,student:8},CAP={Vault:24,Roof:18};
+const DAYS={17:['Saturday','17 April'],18:['Sunday','18 April'],19:['Monday','19 April']};
+const S=[
+{id:'afterimage',title:'Afterimage',day:17,time:'18:00',screen:'Vault',min:92,left:10,tag:'The last reel remembers.',syn:'A projectionist finds one frame burned into the last reel of a closing cinema: a woman waiting at a bus shelter that was demolished decades ago. Over one long night, the film begins to remember her.'},
+{id:'outer-hours',title:'Outer Hours',day:17,time:'20:30',screen:'Roof',min:81,left:0,tag:'Between two harbours, after midnight.',syn:'On the last crossing of the season, three strangers stop pretending the ferry is only a ferry. Filmed almost entirely in the dark between two harbours, it ends just before the lights come up.'},
+{id:'third-shift',title:'Third Shift',day:18,time:'18:30',screen:'Vault',min:104,left:7,tag:'Someone is still on the line.',syn:'A switchboard operator in a shuttered textile town answers a call that has been ringing, unanswered, since 1971. Patient and exact, the film lets the line hum until someone finally speaks.'},
+{id:'cut-to-static',title:'Cut to Static',day:18,time:'21:00',screen:'Roof',min:72,left:4,tag:'Read the noise.',syn:'Every channel in a rented flat drops to snow at once, and the tenant starts reading the noise as instructions. Sharp, funny and short enough to watch twice.'},
+{id:'blue-notation',title:'Blue Notation',day:19,time:'17:00',screen:'Roof',min:95,left:5,tag:'A single take, unwritten.',syn:'A jazz pianist loses the ability to read music and starts composing from the sounds of the room itself. Built around one unbroken take, it is melancholy, meticulous and quietly exact.'},
+{id:'late-index',title:'Late Index',day:19,time:'20:00',screen:'Vault',min:88,left:2,tag:'Catalogued before it happens.',syn:'An archivist cataloguing a flooded municipal library finds index cards describing films nobody has seen yet. Quiet, exact and slightly uncanny.'}
+];
+let st={booked:{},last:null},cur=null,cart={standard:0,student:0},lastPage=null;
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+if(!st.booked||typeof st.booked!=='object')st.booked={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const find=id=>S.find(s=>s.id===id);
+const left=s=>Math.max(0,s.left-(st.booked[s.id]||0));
+const money=n=>'£'+n.toFixed(2);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dec=x=>{try{return decodeURIComponent(x)}catch(e){return x}};
+const seatTxt=n=>n?`${n} seat${n===1?'':'s'} left`:'0 seats left';
+const statusOf=n=>n===0?['sold','Sold out']:n<=5?['lim','Limited']:['','Available'];
+const makeRef=()=>'BF27-'+Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
+
+const SH=['#fff','#d6d6d6','#a3a3a3','#6b6b6b','#333','#111'];
+function art(id){
+  let a=id.length*131+id.charCodeAt(0)*7;
+  const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const R=(x,y)=>x+(y-x)*r(),P=q=>q[Math.floor(r()*q.length)];
+  let o='';
+  if(id==='afterimage'){
+    for(let k=0;k<14;k++)o+=`<circle cx="150" cy="170" r="${20+k*12}" fill="none" stroke="${SH[k%4]}" stroke-width="1.2"/>`;
+    o+='<circle cx="168" cy="186" r="96" fill="none" stroke="#6b6b6b" stroke-dasharray="2 5"/>';
+    for(let y=0;y<400;y+=12)for(let x=0;x<300;x+=12){const rr=4.6*(1-Math.hypot(x-150,y-300)/240);if(rr>.5)o+=`<circle cx="${x}" cy="${y}" r="${rr.toFixed(1)}" fill="#fff"/>`}
+  }else if(id==='outer-hours'){
+    for(let x=0;x<300;x+=R(4,9))o+=`<rect x="${x.toFixed(1)}" width="${R(.6,3.6).toFixed(1)}" height="400" fill="${P(SH.slice(0,5))}"/>`;
+    o+='<rect y="262" width="300" height="138" fill="#111"/><line x1="0" x2="300" y1="262" y2="262" stroke="#fff"/><circle cx="212" cy="190" r="34" fill="#fff"/><circle cx="212" cy="190" r="50" fill="none" stroke="#a3a3a3"/>';
+  }else if(id==='third-shift'){
+    for(let j=0;j<8;j++)for(let i=0;i<6;i++)o+=`<rect x="${12+i*48}" y="${20+j*48}" width="36" height="36" fill="${r()<.35?'#fff':'#222'}"/>`;
+    o+='<polygon points="0,300 300,220 300,400 0,400" fill="#000" opacity=".9"/><line x1="0" y1="300" x2="300" y2="220" stroke="#fff" stroke-width="2"/>';
+  }else if(id==='cut-to-static'){
+    for(let k=0;k<1200;k++)o+=`<rect x="${(r()*300).toFixed(0)}" y="${(r()*400).toFixed(0)}" width="${(1+r()*4).toFixed(0)}" height="2" fill="${P(SH)}"/>`;
+    o+='<rect y="140" width="300" height="34" fill="#fff"/><rect x="22" y="232" width="278" height="12" fill="#fff"/><rect y="176" width="300" height="3" fill="#000"/>';
+  }else if(id==='blue-notation'){
+    for(let k=0;k<5;k++)o+=`<line x1="0" x2="300" y1="${120+k*22}" y2="${120+k*22}" stroke="#d6d6d6"/>`;
+    let d='M0 200';for(let x=6;x<=300;x+=6)d+=` L${x} ${(200+Math.sin(x/18)*40).toFixed(1)}`;
+    o+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="2"/>`;
+    for(let k=0;k<11;k++)o+=`<ellipse cx="${R(20,280).toFixed(0)}" cy="${R(110,300).toFixed(0)}" rx="8" ry="6" fill="${P(['#fff','#d6d6d6'])}" transform="rotate(-18)"/>`;
+  }else{
+    for(let k=0;k<9;k++){const x=R(20,200).toFixed(0),y=R(30,250).toFixed(0),w=+R(70,110).toFixed(0),h=Math.round(w*.62);o+=`<g transform="translate(${x} ${y}) rotate(${R(-9,9).toFixed(1)})"><rect width="${w}" height="${h}" fill="${P(['#111','#1c1c1c','#262626'])}" stroke="#6b6b6b"/><rect width="${Math.round(w*.4)}" height="8" y="-8" fill="#fff"/><path d="M10 16H${w-14}M10 30H${w-14}M10 44H${Math.round(w*.6)}" stroke="#a3a3a3"/></g>`}
+  }
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${o}</svg>`;
+}
+const poster=s=>`<div class="poster">${art(s.id)}<div class="t"><small>${esc(s.tag)}</small><b>${esc(s.title)}</b></div></div>`;
+const row=s=>{const n=left(s),[c,l]=statusOf(n);return `<li><a href="#/screening/${s.id}"><div class="thumb">${art(s.id)}</div><div><div class="meta"><time>${s.time}</time>, ${s.screen}, ${s.min} min</div><h3>${esc(s.title)}</h3></div><div class="stat"><span class="tag ${c}">${l}</span><span class="seats">${seatTxt(n)}</span></div></a></li>`};
+const notFound=(m='That page does not exist.')=>`<h1>This frame is missing</h1><p>${m}</p><div class="row-btns"><a class="btn" href="#/">Back to the start</a></div>`;
+
+const home=()=>`<section class="hero"><div class="frame">${art('afterimage')}</div><div><h1>Black Frame</h1><p class="lede">Three nights. Six films. Two rooms that keep the lights low.</p><p>An independent film festival at North Quay Cinema, 17 to 19 April 2027. The Vault screen seats 24 and the Roof screen seats 18, so each screening is a small room and a close look.</p><div class="row-btns"><a class="btn" href="#/programme">See the programme</a><a class="btn line" href="#/about">About the festival</a></div></div></section><h2>Three nights</h2><ul class="days">${[17,18,19].map(d=>{const ss=S.filter(s=>s.day===d),so=ss.filter(s=>left(s)===0).length;return `<li><a href="#/programme?day=${d}"><strong>${DAYS[d][0]} ${DAYS[d][1]}</strong><span>${ss.length} screenings${so?`, ${so} sold out`:''}</span></a></li>`}).join('')}</ul>`;
+
+const programme=day=>{
+  const F=[['','All dates'],['17','Saturday 17 April'],['18','Sunday 18 April'],['19','Monday 19 April']];
+  const sel=F.map(([v,l])=>`<a href="#/programme${v?'?day='+v:''}"${(day||'')===v?' aria-current="true"':''}>${l}</a>`).join('');
+  const ds=[17,18,19].filter(d=>!day||String(d)===day);
+  const body=ds.length?ds.map(d=>`<section class="day" aria-labelledby="d${d}"><h2 id="d${d}">${DAYS[d][0]} ${DAYS[d][1]}</h2><ul class="list">${S.filter(s=>s.day===d).map(row).join('')}</ul></section>`).join(''):'<p class="msg">No screenings on that date. Choose another day above.</p>';
+  return `<h1>Programme</h1><p>Six screenings across two screens. Seat counts update as bookings are made in this browser.</p><nav class="filters" aria-label="Filter by date">${sel}</nav>${body}`;
+};
+
+const ticketRows=()=>[['standard','Standard',12],['student','Student',8]].map(([t,l,p])=>`<div class="ticket"><div><strong>${l}</strong>${money(p)} per seat</div><div class="step"><button type="button" data-t="${t}" data-d="-1" aria-label="Remove one ${l.toLowerCase()} ticket">&minus;</button><output id="c-${t}" aria-label="${l} tickets">0</output><button type="button" data-t="${t}" data-d="1" aria-label="Add one ${l.toLowerCase()} ticket">+</button></div></div>`).join('')+`<p class="msg" id="limit" role="status"></p><div class="sum"><span>Subtotal</span><span id="sub">£0.00</span><span>Booking fee, once per order</span><span id="fee">£0.00</span><span class="tot">Total</span><span class="tot" id="tot">£0.00</span></div><div class="row-btns"><button class="btn" type="button" id="go" disabled>Continue to details</button></div><p class="note">Browser-only simulation. Four seats per order at most. No payment is taken.</p>`;
+
+const screening=id=>{
+  const s=find(id); if(!s) return notFound('That screening is not in the programme.');
+  cur=s; cart={standard:0,student:0};
+  const n=left(s),cap=CAP[s.screen],taken=cap-n;
+  const others=S.filter(o=>o.id!==s.id&&left(o)>0).map(o=>`<li><a href="#/screening/${o.id}">${esc(o.title)}</a>, ${o.time}, ${DAYS[o.day][0]} ${o.day} April</li>`).join('');
+  return `<p class="crumb"><a href="#/programme">Programme</a> / ${esc(s.title)}</p><article class="detail"><div>${poster(s)}</div><div><h1>${esc(s.title)}</h1><dl><dt>Date</dt><dd>${DAYS[s.day][0]} ${DAYS[s.day][1]} 2027</dd><dt>Time</dt><dd>${s.time}</dd><dt>Screen</dt><dd>${s.screen}, ${cap} seats</dd><dt>Runtime</dt><dd>${s.min} minutes</dd></dl><p>${esc(s.syn)}</p><h2>Seats</h2><p><strong>${n} of ${cap}</strong> seats available. Filled squares are taken.</p><div class="grid" role="img" aria-label="${n} of ${cap} seats available">${Array.from({length:cap},(_,i)=>`<i${i<taken?' class="t"':''}></i>`).join('')}</div>${n?`<h2>Tickets</h2>${ticketRows()}`:`<p class="msg"><strong>Sold out.</strong> No seats remain for this screening.</p>${others?`<h3>Screenings with seats</h3><ul class="plain">${others}</ul>`:''}`}</div></article>`;
+};
+
+const checkout=(id,qs)=>{
+  const s=find(id); if(!s) return notFound('That screening is not in the programme.');
+  const std=Number(qs.get('standard')||0),stu=Number(qs.get('student')||0),n=left(s),k=std+stu;
+  const ints=Number.isInteger(std)&&Number.isInteger(stu)&&std>=0&&stu>=0;
+  if(!ints||k<1||k>Math.min(MAX,n)){
+    const why=!ints?'The ticket numbers in this link are not valid.':n===0?'This screening is sold out. Choose another one.':k<1?'Choose at least one ticket.':k>MAX?'An order holds four seats at most.':`Only ${n} seat${n===1?'':'s'} left for this screening.`;
+    return `<h1>This order needs changes</h1><p class="msg">${why}</p><div class="row-btns"><a class="btn" href="#/screening/${s.id}">Choose tickets again</a><a class="btn line" href="#/programme">Back to the programme</a></div>`;
+  }
+  const sub=std*PRICE.standard+stu*PRICE.student;
+  return `<p class="crumb"><a href="#/screening/${s.id}">${esc(s.title)}</a> / Details</p><h1>Your details</h1><div class="detail"><form id="form" novalidate data-id="${s.id}" data-std="${std}" data-stu="${stu}"><div id="errs" class="errs" role="alert" tabindex="-1" hidden></div><label for="nm">Full name</label><input id="nm" name="name" autocomplete="name" maxlength="60" aria-describedby="nm-e"><span class="err" id="nm-e"></span><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="em-e"><span class="err" id="em-e"></span><div class="row-btns"><button class="btn" type="submit" id="pay">Confirm simulated booking</button></div><p class="note">Nothing is charged or sent. Your name and email are kept only in this browser.</p></form><aside><h2>Your order</h2><dl><dt>Film</dt><dd>${esc(s.title)}, ${DAYS[s.day][0]} ${s.day} April, ${s.time}</dd><dt>Standard</dt><dd>${std} × ${money(12)}</dd><dt>Student</dt><dd>${stu} × ${money(8)}</dd><dt>Subtotal</dt><dd>${money(sub)}</dd><dt>Booking fee</dt><dd>${money(FEE)}</dd><dt>Total</dt><dd class="tot">${money(sub+FEE)}</dd></dl></aside></div>`;
+};
+
+const confirmation=()=>{
+  const c=st.last,s=c&&find(c.id);
+  if(!s) return `<h1>No booking yet</h1><p>After you book a screening, its simulated confirmation stays here, even after a refresh.</p><div class="row-btns"><a class="btn" href="#/programme">Browse the programme</a></div>`;
+  return `<h1>Booking confirmed</h1><p>This is a local simulation. No payment was taken and no email was sent.</p><p class="ref">${esc(c.ref)}</p><dl><dt>Film</dt><dd>${esc(s.title)}</dd><dt>When</dt><dd>${DAYS[s.day][0]} ${DAYS[s.day][1]} 2027, ${s.time}</dd><dt>Screen</dt><dd>${s.screen}</dd><dt>Tickets</dt><dd>${c.std} standard, ${c.stu} student</dd><dt>Total</dt><dd>${money(c.total)}</dd><dt>Name</dt><dd>${esc(c.name)}</dd><dt>Email</dt><dd>${esc(c.email)}</dd></dl><div class="row-btns"><a class="btn" href="#/programme">Back to the programme</a></div>`;
+};
+
+const about=()=>`<h1>About Black Frame</h1><p class="lede">A three-night festival of independent film, shown on two screens at North Quay Cinema.</p><p>We chose six films that trust the audience to stay with them. Lights stay low, titles are large, and every seat is counted the same way: what is left is what you can book.</p><h2>Prices and rules</h2><dl><dt>Standard</dt><dd>£12 per seat</dd><dt>Student</dt><dd>£8 per seat</dd><dt>Booking fee</dt><dd>£1.50, once per order</dd><dt>Order limit</dt><dd>Four seats at most</dd></dl><h2>Screens</h2><dl><dt>Vault</dt><dd>24 seats</dd><dt>Roof</dt><dd>18 seats</dd></dl><h2>About booking here</h2><p>Booking on this site is a local simulation. No payment is taken and nothing you enter is sent anywhere. Seat counts change only in this browser, and the footer button restores them.</p><div class="row-btns"><a class="btn" href="#/programme">See the programme</a></div>`;
+
+function paint(){
+  if(!cur||!$('go'))return;
+  const k=cart.standard+cart.student,sub=cart.standard*PRICE.standard+cart.student*PRICE.student,fee=k?FEE:0;
+  $('c-standard').textContent=cart.standard;$('c-student').textContent=cart.student;
+  $('sub').textContent=money(sub);$('fee').textContent=money(fee);$('tot').textContent=money(sub+fee);
+  $('go').disabled=k===0;
+}
+
+function render(){
+  const [path,q='']=location.hash.slice(1).split('?');
+  const p=path.split('/').filter(Boolean),qs=new URLSearchParams(q),page=p[0]||'';
+  cur=null;
+  let html;
+  if(!p.length)html=home();
+  else if(page==='programme')html=programme(qs.get('day'));
+  else if(page==='screening'&&p[1])html=screening(dec(p[1]));
+  else if(page==='checkout'&&p[1])html=checkout(dec(p[1]),qs);
+  else if(page==='confirmation')html=confirmation();
+  else if(page==='about')html=about();
+  else html=notFound();
+  main.innerHTML=html;
+  const sec={screening:'programme',checkout:'programme'}[page]||page;
+  document.querySelectorAll('nav a[data-p]').forEach(a=>a.dataset.p===sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const h=main.querySelector('h1');
+  document.title=(h?h.textContent+', ':'')+'Black Frame';
+  if(page!==lastPage)window.scrollTo(0,0);
+  lastPage=page;
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  paint();
+}
+
+main.addEventListener('click',e=>{
+  const b=e.target.closest('[data-t]');
+  if(b&&cur){
+    const t=b.dataset.t,d=+b.dataset.d,n=left(cur),max=Math.min(MAX,n),k=cart.standard+cart.student,msg=$('limit');
+    if(d>0&&k>=max){msg.textContent=max<MAX?`Only ${n} seat${n===1?'':'s'} left for this screening.`:'An order holds four seats at most.'}
+    else{cart[t]=Math.max(0,cart[t]+d);msg.textContent=''}
+    paint();
+    return;
+  }
+  if(e.target.closest('#go')&&cur)location.hash=`#/checkout/${cur.id}?standard=${cart.standard}&student=${cart.student}`;
+});
+
+main.addEventListener('submit',e=>{
+  const f=e.target;if(f.id!=='form')return;e.preventDefault();
+  const name=$('nm').value.trim(),email=$('em').value.trim(),box=$('errs'),bad={};
+  if(!(name.length>=2&&name.length<=60&&/^\p{L}[\p{L}\p{M}' .-]*\p{L}$/u.test(name)))bad.nm='Enter your full name. Use 2 to 60 letters, spaces, hyphens, apostrophes or full stops.';
+  if(!(email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)))bad.em='Enter an email address such as name@example.com.';
+  ['nm','em'].forEach(id=>{$(id+'-e').textContent=bad[id]||'';$(id).setAttribute('aria-invalid',bad[id]?'true':'false')});
+  if(Object.keys(bad).length){box.hidden=false;box.innerHTML='<strong>Fix these to continue</strong><ul>'+Object.values(bad).map(m=>`<li>${m}</li>`).join('')+'</ul>';box.focus();return}
+  const s=find(f.dataset.id),std=+f.dataset.std,stu=+f.dataset.stu,k=std+stu;
+  if(!s)return;
+  if(left(s)<k){box.hidden=false;box.innerHTML=`<strong>Seats changed</strong><ul><li>${left(s)?`Only ${left(s)} seat${left(s)===1?'':'s'} left. Choose fewer tickets.`:'This screening is now sold out.'}</li></ul>`;box.focus();return}
+  box.hidden=true;
+  st.booked[s.id]=(st.booked[s.id]||0)+k;
+  st.last={ref:makeRef(),id:s.id,std,stu,total:std*PRICE.standard+stu*PRICE.student+FEE,name,email};
+  save();
+  location.hash='#/confirmation';
+});
+
+$('reset').addEventListener('click',()=>{
+  st={booked:{},last:null};
+  try{localStorage.removeItem(KEY)}catch(e){}
+  $('status').textContent='Simulation reset. Seat counts are back to the original listing.';
+  render();
+});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus()});
+window.addEventListener('hashchange',render);
+render();
+})();
+</script>
+</body>
+</html>

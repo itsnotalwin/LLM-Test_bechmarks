@@ -1,4 +1,28 @@
 {
-  "generated_at": "2026-12-17T00:00:00+00:00",
-  "runs": []
+  "generated_at": "2026-12-17T12:48:34+00:00",
+  "runs": [
+    {
+      "run": "claude-haiku-5-5__claude-ai__2026-12-17",
+      "model": "claude-haiku-5-5",
+      "harness": "claude-ai",
+      "date": "2026-12-17",
+      "rep": 1,
+      "outputs": {
+        "001-festival-screenings": "001-festival-screenings/index.html"
+      },
+      "titles": {
+        "001-festival-screenings": "Black Frame"
+      },
+      "previews": {
+        "001-festival-screenings": {
+          "small": "previews/claude-haiku-5-5__claude-ai__2026-12-17/001-festival-screenings/thumb.webp",
+          "large": "previews/claude-haiku-5-5__claude-ai__2026-12-17/001-festival-screenings/desktop.webp"
+        }
+      },
+      "scores": {},
+      "scored": 0,
+      "legacy_scored": 0,
+      "avg": null
+    }
+  ]
 }
