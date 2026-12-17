@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BLACK FRAME — three nights of independent film at North Quay Cinema, 17–19 April 2027. Browse the programme and reserve seats in a local browser simulation.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>BLACK FRAME — 17–19 April 2027 · North Quay Cinema</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --sans:'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,'Liberation Sans',sans-serif;
+  --mono:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace;
+  --line:#242424; --line-2:#3a3a3a; --panel:#0b0b0b;
+  --t-hi:#ffffff; --t-mid:#cfcfcf; --t-low:#9a9a9a; --t-faint:#6e6e6e;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-color:#3a3a3a #000000}
+body{margin:0;background:#000000;color:#ffffff;font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+::selection{background:#ffffff;color:#000000}
+.light ::selection{background:#000000;color:#ffffff}
+.skip{position:absolute;left:-9999px;top:0;background:#ffffff;color:#000000;padding:12px 18px;z-index:100;font:700 14px/1 var(--sans)}
+.skip:focus{left:12px;top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.mono{font-family:var(--mono)}
+.small{font-size:13.5px;color:var(--t-low);line-height:1.7}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:40;background:#000000;border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;color:#ffffff;text-decoration:none;margin-right:auto}
+.brand-mark{width:26px;height:26px;color:#ffffff}
+.brand-word{font:800 19px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.brand-word em{font-style:normal;color:var(--t-low);margin-left:7px}
+.primary{display:flex;gap:2px;flex-wrap:wrap}
+.primary a{color:var(--t-mid);text-decoration:none;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:14px 12px}
+.primary a:hover{color:#ffffff}
+.primary a[aria-current="page"]{color:#ffffff;text-decoration:underline 2px;text-underline-offset:8px}
+
+/* ---------- buttons & chips ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 18px;font:700 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid transparent;background:none;color:inherit}
+.btn-primary{background:#ffffff;color:#000000}
+.btn-primary:hover{background:#d9d9d9}
+.btn-ghost{color:#ffffff;border-color:#555555}
+.btn-ghost:hover{border-color:#ffffff;background:#111111}
+.linklike{background:none;border:0;padding:0;color:#ffffff;font:700 13.5px/1.6 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linklike:hover{color:#d9d9d9}
+.chip{display:inline-flex;align-items:center;border:1px solid #444444;color:#cfcfcf;font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;white-space:nowrap}
+.chip-sold{background:#ffffff;color:#000000;border-color:#ffffff}
+.chip-low{border-color:#ffffff;color:#ffffff}
+.chip-venue{border-style:dashed}
+.sim-tag{display:inline-block;border:1px dashed #777777;color:#cfcfcf;font:700 10.5px/1 var(--mono);letter-spacing:.18em;padding:5px 8px;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(40px,8vw,92px) 0 36px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#1f1f1f 1.3px,#00000000 1.5px);background-size:14px 14px;-webkit-mask-image:radial-gradient(80% 90% at 72% 8%,#000000 28%,#00000000 74%);mask-image:radial-gradient(80% 90% at 72% 8%,#000000 28%,#00000000 74%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.kicker{font:600 12px/1.7 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--t-low)}
+.display{font-weight:900;font-size:clamp(62px,11vw,150px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;margin-top:14px}
+.display .blk{display:block}
+.display .hollow{color:#ffffff}
+@supports (-webkit-text-stroke:2px #ffffff){.display .hollow{color:#000000;-webkit-text-stroke:2px #ffffff}}
+.hero-dates{font:800 clamp(22px,3.4vw,40px)/1.15 var(--sans);letter-spacing:.01em;margin:26px 0 10px}
+.hero-meta{color:#bdbdbd;font-size:15px;max-width:58ch}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-art{display:grid;justify-items:center}
+.leader{width:min(100%,380px)}
+.leader-num{fill:#ffffff;font-family:var(--sans);font-weight:900;font-size:96px}
+.sweep{transform-box:view-box;transform-origin:50% 50%;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- ticker & filmstrip ---------- */
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:#0a0a0a}
+.ticker-track{display:flex;width:max-content;animation:tick 52s linear infinite}
+.ticker-track span{white-space:nowrap;padding:12px 0;font:600 12px/1 var(--mono);letter-spacing:.18em;color:#8f8f8f;text-transform:uppercase}
+@keyframes tick{to{transform:translateX(-50%)}}
+.filmstrip{height:26px;background:radial-gradient(circle 4.5px at 12px 13px,#000000 4px,#00000000 4.6px) 0 0/48px 26px repeat-x,#151515;border-bottom:1px solid var(--line)}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.h2{font:900 clamp(34px,5vw,64px)/0.95 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
+.h3{font:800 22px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.01em}
+.lede{color:#bdbdbd;max-width:64ch;font-size:16px}
+.light{background:#ffffff;color:#000000}
+.light .lede,.light .small{color:#1a1a1a}
+.light .kicker{color:#555555}
+.light .chip{border-color:#000000;color:#000000}
+.light .btn-ghost{color:#000000;border-color:#000000}
+.light .btn-ghost:hover{background:#000000;color:#ffffff}
+.light :focus-visible{outline-color:#000000}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.stat{padding:22px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:900 clamp(34px,4.4vw,56px)/1 var(--sans)}
+.stat span{font:600 10.5px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--t-low)}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(even){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* ---------- day blocks & rows ---------- */
+.day-head{display:flex;align-items:baseline;gap:14px;justify-content:space-between;border-bottom:1px solid var(--line-2);padding:30px 0 10px;margin-bottom:4px;flex-wrap:wrap}
+.day-title{font:900 clamp(26px,4vw,50px)/1 var(--sans);text-transform:uppercase;letter-spacing:-.01em}
+.day-count{font:600 12px/1.6 var(--mono);letter-spacing:.16em;color:var(--t-low);text-transform:uppercase}
+.rows{display:flex;flex-direction:column}
+a.row{display:grid;grid-template-columns:88px 1fr auto;gap:6px 18px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);color:#ffffff;text-decoration:none}
+a.row:hover,a.row:focus-visible{background:#0d0d0d}
+.row-time{font:700 20px/1 var(--mono);letter-spacing:.02em}
+.row-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.row-title{font:800 clamp(19px,2.4vw,29px)/1.05 var(--sans);text-transform:uppercase;letter-spacing:-.01em}
+a.row:hover .row-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.row-sub{font:500 12px/1.5 var(--mono);letter-spacing:.06em;color:var(--t-low)}
+.row-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.row-arrow{font:700 18px/1 var(--mono)}
+@media(max-width:640px){a.row{grid-template-columns:1fr auto}.row-time{grid-column:1/-1;font-size:15px}}
+
+/* ---------- cards ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.filter{background:#000000;border:1px solid #444444;color:#cfcfcf;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:13px 16px;min-height:44px;cursor:pointer}
+.filter:hover{border-color:#ffffff;color:#ffffff}
+.filter[aria-pressed="true"]{background:#ffffff;color:#000000;border-color:#ffffff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:#000000;position:relative}
+.card:hover,.card:focus-within{background:#0a0a0a}
+.card-media{border-bottom:1px solid var(--line)}
+.card-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
+.card-title{font:800 26px/1 var(--sans);text-transform:uppercase;letter-spacing:-.01em}
+.card-sub{font:600 12px/1.5 var(--mono);letter-spacing:.08em;color:var(--t-low);text-transform:uppercase}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap}
+.card-avail{font:700 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e8e8e8}
+.card.is-sold .card-avail{color:var(--t-low)}
+a.stretch{position:absolute;inset:0;z-index:1}
+
+/* ---------- detail ---------- */
+.crumb{display:inline-flex;gap:8px;margin:22px 0 0;color:var(--t-low);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.crumb:hover{color:#ffffff}
+.detail{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(24px,4vw,56px);padding:clamp(26px,5vw,60px) 0 clamp(40px,6vw,72px)}
+.detail-media .poster{position:sticky;top:84px}
+.detail-title{font:900 clamp(40px,6vw,82px)/0.92 var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin:12px 0 14px}
+.film-logline{font:600 18px/1.5 var(--sans);color:#e8e8e8;max-width:60ch}
+.meta-dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0}
+.meta-row{background:#000000;padding:12px 14px}
+.meta-row dt{font:600 10px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#8f8f8f}
+.meta-row dd{font:600 14px/1.5 var(--sans);color:#ffffff;margin-top:4px}
+.syn{font-size:17px;line-height:1.75;color:#e8e8e8;max-width:62ch}
+.note{border-left:3px solid #555555;padding:10px 16px;color:#bdbdbd;font-size:14.5px;margin:20px 0;max-width:60ch}
+.np{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.np a{background:#000000;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.np a:hover{background:#0d0d0d}
+.np span{font:600 10.5px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--t-low)}
+.np strong{font:800 20px/1.1 var(--sans);text-transform:uppercase;color:#ffffff}
+.np .np-next{align-items:flex-start;text-align:left}
+.np .np-prev{align-items:flex-end;text-align:right}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.detail-media .poster{position:static;max-width:420px}}
+
+/* ---------- booking panel ---------- */
+.panel{border:1px solid var(--line-2);background:var(--panel);margin-top:28px}
+.panel-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-head h2{font:800 16px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.panel-body{padding:18px}
+.remains{font:700 13px/1.6 var(--mono);letter-spacing:.06em;color:#e8e8e8;text-transform:uppercase}
+.steppers{display:grid;gap:12px;margin:16px 0}
+.step{display:flex;align-items:center;gap:14px;border:1px solid var(--line);padding:10px 12px;flex-wrap:wrap}
+.step-info{flex:1;min-width:180px}
+.step-kind{font:800 15px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;display:block}
+.step-price{font:600 12px/1.5 var(--mono);color:var(--t-low);letter-spacing:.1em;display:block}
+.qty{display:flex;align-items:center;gap:6px}
+.qval{min-width:38px;text-align:center;font:800 19px/1 var(--mono);display:inline-block}
+.step-btn{width:44px;height:44px;display:grid;place-items:center;background:#000000;border:1px solid #555555;color:#ffffff;font:800 20px/1 var(--mono);cursor:pointer;padding:0}
+.step-btn:hover:not(:disabled){border-color:#ffffff;background:#111111}
+.step-btn:disabled{opacity:.35;cursor:not-allowed}
+.summary{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:grid;gap:8px}
+.sum-row{display:flex;justify-content:space-between;gap:12px;font:600 14px/1.5 var(--sans);color:#cfcfcf}
+.sum-row b{font:700 14px/1.5 var(--mono);color:#ffffff;white-space:nowrap}
+.sum-row.total{font-size:17px;color:#ffffff;border-top:1px solid var(--line-2);padding-top:12px}
+.sum-row.total b{font-size:19px}
+.err{display:none;background:#111111;border:1px solid #ffffff;color:#ffffff;font:600 13.5px/1.6 var(--sans);padding:11px 13px;margin-bottom:14px}
+.err.show{display:block}
+.form{display:grid;gap:14px;margin-top:16px;border-top:1px solid var(--line);padding-top:18px}
+.field label{display:block;font:700 11.5px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#bdbdbd;margin-bottom:6px}
+.field input{width:100%;background:#000000;border:1px solid var(--line-2);color:#ffffff;font:500 16px/1.4 var(--sans);padding:12px 14px;min-height:48px}
+.field input:focus-visible{outline:2px solid #ffffff;outline-offset:0;border-color:#ffffff}
+.field input[aria-invalid="true"]{border-color:#ffffff;box-shadow:inset 0 0 0 1px #ffffff}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #000000 inset;-webkit-text-fill-color:#ffffff}
+.form-note{font:400 13px/1.75 var(--sans);color:var(--t-low);margin:0}
+.form-note strong{color:#e8e8e8}
+
+/* ---------- sold out ---------- */
+.soldout{border:1px dashed #555555;padding:clamp(20px,4vw,30px);margin-top:28px}
+.stamp{display:inline-block;transform:rotate(-6deg);border:3px double #ffffff;color:#ffffff;font:900 clamp(26px,4vw,44px)/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px 22px;margin-bottom:18px}
+.soldout p{color:#bdbdbd;max-width:56ch;margin-top:10px}
+.soldout .btn{margin-top:16px}
+
+/* ---------- confirmation ---------- */
+.watermark{border-block:1px solid var(--line-2);background:repeating-linear-gradient(45deg,#000000 0 10px,#0d0d0d 10px 20px);text-align:center;font:800 11px/1.6 var(--mono);letter-spacing:.28em;color:#bdbdbd;text-transform:uppercase;padding:11px}
+.conf{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) 0}
+.conf .h2{margin:12px 0 6px}
+.ref{font:900 clamp(32px,6vw,60px)/1.1 var(--mono);letter-spacing:.06em;margin:20px 0 6px;word-break:break-all}
+.ref-label{font:600 11px/1.6 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--t-low)}
+.conf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+.conf-grid .meta-row{background:#060606}
+.conf-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:560px){.conf-grid{grid-template-columns:1fr}}
+
+/* ---------- poster type ---------- */
+.poster{width:100%;height:auto;background:#060606}
+.p-t{font-family:var(--sans);font-weight:900;letter-spacing:-.01em}
+.p-cap{font-family:var(--mono);font-size:12px;letter-spacing:.16em;fill:#8f8f8f}
+.p-sign{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;fill:#5f5f5f}
+.p-cap2{font-family:var(--mono);font-weight:700;letter-spacing:.18em;fill:#cfcfcf}
+
+/* ---------- footer / toast ---------- */
+.site-foot{border-top:1px solid var(--line);margin-top:64px;background:#050505}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;padding:44px 0 22px}
+.foot-brand{font:900 26px/1.1 var(--sans);letter-spacing:.02em;margin-bottom:8px;text-transform:uppercase}
+.foot-h{font:700 11px/1.6 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8f8f8f;margin-bottom:8px}
+.foot-legal{border-top:1px solid #1c1c1c;padding:16px 0 26px;color:var(--t-faint)}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#ffffff;color:#000000;font:700 13.5px/1.5 var(--sans);padding:12px 18px;z-index:60;max-width:min(92vw,520px);box-shadow:0 0 0 1px #ffffff,0 10px 30px #ffffff26}
+#app{animation:fadein .22s ease}
+@keyframes fadein{from{opacity:.4}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto !important}
+}
+@media(max-width:700px){.head-cta{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#/">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="8" width="12" height="12" fill="currentColor"/></svg>
+      <span class="brand-word">BLACK<em>FRAME</em></span>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <a href="#/programme" data-nav="programme">Programme</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/visit" data-nav="visit">Visit</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="#/programme">Reserve seats</a>
+  </div>
+</header>
+<main id="main"><div id="app"></div></main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">BLACK FRAME</p>
+      <p class="small">17–19 April 2027 · North Quay Cinema<br>Three nights · Two screens · Six films</p>
+    </div>
+    <div class="small">
+      <p class="foot-h">Simulated box office</p>
+      <p>Every reservation on this site is a <strong style="color:#e8e8e8">browser-only simulation</strong>. Nothing is transmitted and no personal data leaves this page. The venue cannot see seats reserved here.</p>
+      <p><button type="button" class="linklike" id="footReset">Reset simulation data</button></p>
+    </div>
+    <div class="small">
+      <p class="foot-h">Weekend in numbers</p>
+      <p id="footStats"></p>
+      <p>Made in code — every frame on this site is drawn, not photographed.</p>
+    </div>
+  </div>
+  <div class="wrap foot-legal small">© 2027 North Quay Cinema · Programme texts written for the festival · BLACK FRAME runs offline — no network required</div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+'use strict';
+/* ============ BLACK FRAME — data (frozen inputs) ============ */
+const CFG={std:12,stu:8,fee:1.5,max:4,cap:{Vault:24,Roof:18}};
+const FILMS=[
+{id:'afterimage',n:'01',title:'Afterimage',director:'Vera Lindqvist',origin:'Sweden',year:2026,format:'16mm print',runtime:92,venue:'Vault',date:'2027-04-17',time:'18:00',available:10,
+ logline:'A ghost story told in fixer and silver.',
+ syn:'In a portrait lab slated for demolition, a retoucher keeps developing negatives of a woman who never sat for her camera. The prints come out sharp; the story they tell should not. Vera Lindqvist printed the entire film on stock that expired in 1994, and the emulsion quietly decides half the plot — crystals bloom exactly where the truth should be. What begins as a procedural about chemical ageing becomes the year’s quietest ghost story: a film about the wrong side of the photograph, where the image you keep is never quite the one you took.',
+ note:'Screens from a restored 16mm print with hand-timed reel changes. The Vault’s projector runs at silent speed for the final three minutes — on purpose.',
+ art:'Poster artwork for Afterimage: a white photographic print circle over two offset empty frames above a fading halftone field.'},
+{id:'outerhours',n:'02',title:'Outer Hours',director:'Toni Marchetti',origin:'Italy',year:2025,format:'DCP',runtime:81,venue:'Roof',date:'2027-04-17',time:'20:30',available:0,
+ logline:'Four couriers, one city, and a delivery with no address.',
+ syn:'Between 1 a.m. and first light, four night couriers own the city — its dead intersections, its service doors, its one remaining 24-hour bakery. Then one of them accepts a job that has no address, and the map stops cooperating. Toni Marchetti shot only during the hours his characters work, and the sunrise in the final reel is real; the crew got one take and never went back. A dawn-adjacent thriller with the quietest car chase in recent cinema — mostly downhill, entirely in neutral.',
+ note:'Open-air screening on the Roof. Blankets are free at the bar; the last twenty minutes happen in real dawn light.',
+ art:'Poster artwork for Outer Hours: a full moon over a black city skyline with lit windows, under a night-sky gradient.'},
+{id:'thirdshift',n:'03',title:'Third Shift',director:'Amara Diallo',origin:'France / Senegal',year:2026,format:'16mm print',runtime:104,venue:'Vault',date:'2027-04-18',time:'18:30',available:7,
+ logline:'One factory. One night. Three people who should have gone home.',
+ syn:'A line manager is counting units she can no longer name. A new hire reads the safety manual like scripture. A security guard has watched every shift in this building for nineteen years. Over one night in a bottling plant, Amara Diallo’s camera stays inside the gates for all 104 minutes and turns inventory into ritual: the hiss of the filler, the clock nobody looks at, the tea break that becomes a confession. Industrial, tender and quietly furious — a labour film made on a budget that shows and never minds.',
+ note:'Followed by a short recorded conversation between Amara Diallo and a North Quay volunteer, projected before the credits re-run.',
+ art:'Poster artwork for Third Shift: diagonal industrial stripe band over a large clock face reading three o’clock.'},
+{id:'cuttostatic',n:'04',title:'Cut to Static',director:'Rei Nakamura',origin:'Japan',year:2024,format:'DCP',runtime:72,venue:'Roof',date:'2027-04-18',time:'21:00',available:4,
+ logline:'An elegy for the last hour of analogue television.',
+ syn:'On the night analogue transmission ends, a television engineer does something unreasonable: she records the final hour of every channel, then keeps watching. Rei Nakamura’s essay film is an elegy for noise — test cards, weather radar, the shopping channel at 3 a.m., the tone that used to mean “we are here”. Cut to Static argues that static was never emptiness; it was the universe, loudly, all along. You will not be able to un-hear it.',
+ note:'Played loud. The Roof’s speakers are pointed at the sky; the harbour does the rest of the mixing.',
+ art:'Poster artwork for Cut to Static: a television static noise field with scanlines, glitch bars and a solid white title bar reading CUT TO STATIC.'},
+{id:'bluenotation',n:'05',title:'Blue Notation',director:'Aster Kowalska',origin:'Poland',year:2026,format:'35mm print',runtime:95,venue:'Roof',date:'2027-04-19',time:'17:00',available:5,
+ logline:'A score written in tides, rust and radio memory.',
+ syn:'A composer is hired to transcribe the fog signals of a decommissioned lighthouse and finds the score already written — in tides, in rust, in the logbook of a radio operator who vanished in 1971. Aster Kowalska shoots the coast in silver monochrome: the title promises blue and the film delivers something rarer, a colour you can only hear. The 35mm photography is so patiently lit that the fog itself gets a character arc.',
+ note:'Screens from a 35mm print. Early-evening slot on the Roof — bring the blanket anyway.',
+ art:'Poster artwork for Blue Notation: oversized note heads climbing a five-line musical staff above a band of fog.'},
+{id:'lateindex',n:'06',title:'Late Index',director:'Odile Ferrand',origin:'Belgium',year:2025,format:'DCP',runtime:88,venue:'Vault',date:'2027-04-19',time:'20:00',available:2,
+ logline:'The unfinished films get their endings, one drawer at a time.',
+ syn:'At the close of a national film archive, an indexer is handed the reels nobody finished: aborted takes, orphaned trailers, a wedding nobody can identify, forty seconds of a parade that no longer exists. Odile Ferrand gives each fragment exactly the ending its material suggests — some resolved, some cut to black — and catalogues the results with a librarian’s tenderness and a detective’s stubbornness. Slow cinema with a pulse. The final drawer will stay with you.',
+ note:'The festival’s closing screening. The last reel is changed by hand in view of the audience.',
+ art:'Poster artwork for Late Index: a grey archive index card with ruled catalogue lines, stamped LATE diagonally, above a drawer handle.'}
+];
+
+/* ============ utilities ============ */
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gbp=n=>'£'+n.toFixed(2);
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function isoDate(iso){const p=iso.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function dayLabel(iso){const x=isoDate(iso);return x.toLocaleDateString('en-GB',{weekday:'short'})+' '+x.getDate()+' '+x.toLocaleDateString('en-GB',{month:'long'});}
+function dayShort(iso){const x=isoDate(iso);return x.toLocaleDateString('en-GB',{weekday:'short'})+' '+x.getDate()+' '+x.toLocaleDateString('en-GB',{month:'short'});}
+function doorsTime(t){const h=Number(t.slice(0,2)),m=Number(t.slice(3));const d=new Date(2027,3,17,h,m-30);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function rngf(seed){let t=seed>>>0;return function(){t=(t*1664525+1013904223)>>>0;return t/4294967296;};}
+function byTime(a,b){return (a.date+a.time).localeCompare(b.date+b.time);}
+const SORTED=[...FILMS].sort(byTime);
+const DAYS=[...new Set(FILMS.map(f=>f.date))].sort();
+
+/* ============ persisted simulation state ============ */
+const AV_KEY='bf27-availability-v1', CONF_KEY='bf27-last-confirmation-v1';
+const SEED=Object.fromEntries(FILMS.map(f=>[f.id,f.available]));
+let availability=(function(){
+  try{const raw=JSON.parse(localStorage.getItem(AV_KEY)||'null');
+    if(raw&&typeof raw==='object'){const out=Object.assign({},SEED);
+      for(const k of Object.keys(SEED)){const v=raw[k];if(Number.isInteger(v)&&v>=0&&v<=SEED[k])out[k]=v;}
+      return out;}
+  }catch(e){}
+  return Object.assign({},SEED);
+})();
+let lastConf=(function(){try{const r=JSON.parse(localStorage.getItem(CONF_KEY)||'null');if(r&&r.ref)return r;}catch(e){}return null;})();
+let storageOK=(function(){try{localStorage.setItem(AV_KEY+'-probe','1');localStorage.removeItem(AV_KEY+'-probe');return true;}catch(e){return false;}})();
+function saveAV(){try{localStorage.setItem(AV_KEY,JSON.stringify(availability));}catch(e){}}
+function saveConf(){try{localStorage.setItem(CONF_KEY,JSON.stringify(lastConf));}catch(e){}}
+function sumAvail(){return FILMS.reduce((a,f)=>a+availability[f.id],0);}
+function makeRef(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';
+  try{const b=new Uint8Array(6);crypto.getRandomValues(b);for(const v of b)s+=A[v%A.length];}
+  catch(e){for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];}
+  return 'BF27-'+s;}
+
+/* ============ toast ============ */
+let toastT;
+function toast(msg){const t=$('#toast');if(!t)return;t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},4500);}
+
+/* ============ generative poster artwork ============ */
+function halftone(x,y,w,h,cols,rows,rmin,rmax,seed,fill){let s='';const r=rngf(seed);const cw=w/cols,ch=h/rows;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const rad=rmin+(rmax-rmin)*r();if(rad<0.35)continue;
+    s+='<circle cx="'+(x+(i+0.5)*cw).toFixed(1)+'" cy="'+(y+(j+0.5)*ch).toFixed(1)+'" r="'+rad.toFixed(2)+'" fill="'+fill+'"/>';}
+  return s;}
+function stars(seed,count,yMax){let s='';const r=rngf(seed);
+  for(let i=0;i<count;i++){s+='<circle cx="'+(30+r()*420).toFixed(1)+'" cy="'+(60+r()*yMax).toFixed(1)+'" r="'+(0.7+r()*0.9).toFixed(2)+'" fill="#e8e8e8" opacity="'+(0.35+r()*0.55).toFixed(2)+'"/>';}
+  return s;}
+function skyline(seed){let s='';const r=rngf(seed);let x=10;
+  while(x<470){const w=34+r()*46;const h=70+r()*120;
+    s+='<rect x="'+x.toFixed(1)+'" y="'+(600-h).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="#050505"/>';
+    const wins=Math.floor(r()*4);
+    for(let k=0;k<wins;k++){const wx=x+6+r()*(w-14);const wy=600-h+10+r()*(h-24);
+      s+='<rect x="'+wx.toFixed(1)+'" y="'+wy.toFixed(1)+'" width="4" height="6" fill="#d9d9d9"/>';}
+    x+=w+4+r()*18;}
+  return s;}
+
+function posterInner(f){
+  if(f.id==='afterimage'){
+    let s='<defs><clipPath id="cp-af"><rect x="26" y="58" width="428" height="440"/></clipPath></defs>';
+    s+=halftone(26,296,428,200,27,13,0.4,3.6,11,'#8f8f8f');
+    s+='<g clip-path="url(#cp-af)">';
+    const rr=rngf(29);
+    for(let i=0;i<7;i++){s+='<path d="M'+(40+rr()*400).toFixed(0)+' 60 L'+(30+rr()*420).toFixed(0)+' 498" stroke="#ffffff" stroke-width="1" opacity="0.10"/>';}
+    s+='</g>';
+    s+='<circle cx="256" cy="206" r="132" fill="#f0f0f0"/>';
+    s+='<circle cx="256" cy="206" r="106" fill="none" stroke="#0a0a0a" stroke-width="1.5"/>';
+    s+='<rect x="118" y="252" width="212" height="246" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>';
+    s+='<rect x="142" y="276" width="212" height="246" fill="none" stroke="#8f8f8f" stroke-width="1.5"/>';
+    s+='<text class="p-t" x="26" y="530" font-size="58" fill="#ffffff">AFTER</text>';
+    s+='<text class="p-t" x="26" y="584" font-size="58" fill="#060606" stroke="#ffffff" stroke-width="1.4">IMAGE</text>';
+    return s;
+  }
+  if(f.id==='outerhours'){
+    let s='<defs><linearGradient id="g-oh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset="0.6" stop-color="#050505"/></linearGradient></defs>';
+    s+='<rect x="10" y="10" width="460" height="580" fill="url(#g-oh)"/>';
+    s+=stars(31,46,300);
+    s+='<circle cx="322" cy="168" r="82" fill="#ececec"/>';
+    s+='<circle cx="300" cy="146" r="14" fill="#c4c4c4"/><circle cx="346" cy="190" r="10" fill="#cfcfcf"/><circle cx="312" cy="204" r="7" fill="#c4c4c4"/>';
+    s+=skyline(47);
+    s+='<text class="p-t" x="26" y="96" font-size="46" letter-spacing="8" font-weight="300" fill="#ffffff">OUTER</text>';
+    s+='<text class="p-t" x="26" y="146" font-size="46" letter-spacing="8" font-weight="300" fill="#ffffff">HOURS</text>';
+    s+='<text class="p-cap2" x="26" y="540">AFTER MIDNIGHT, THE MAP STOPS COOPERATING</text>';
+    return s;
+  }
+  if(f.id==='thirdshift'){
+    let s='<defs><clipPath id="cp-ts"><rect x="10" y="60" width="460" height="200"/></clipPath></defs>';
+    s+='<rect x="10" y="60" width="460" height="200" fill="#0a0a0a"/>';
+    s+='<g clip-path="url(#cp-ts)" transform="rotate(18 240 160)">';
+    for(let i=0;i<24;i++){s+='<rect x="'+(-200+i*56).toFixed(0)+'" y="-160" width="28" height="560" fill="#161616"/>';}
+    s+='</g>';
+    s+='<circle cx="240" cy="396" r="106" fill="#0a0a0a" stroke="#e6e6e6" stroke-width="3"/>';
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;const x1=240+Math.cos(a)*92,y1=396+Math.sin(a)*92,x2=240+Math.cos(a)*102,y2=396+Math.sin(a)*102;
+      s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#8f8f8f" stroke-width="'+(i%3===0?3:1.5)+'"/>';}
+    s+='<line x1="240" y1="396" x2="326" y2="396" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>';
+    s+='<line x1="240" y1="396" x2="240" y2="314" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>';
+    s+='<circle cx="240" cy="396" r="7" fill="#ffffff"/>';
+    s+='<text class="p-t" x="26" y="118" font-size="60" fill="#ffffff">THIRD</text>';
+    s+='<text class="p-t" x="26" y="176" font-size="60" fill="#ffffff">SHIFT</text>';
+    s+='<text class="p-cap2" x="240" y="548" text-anchor="middle">CLOCK OUT? NOT ON THIS WATCH</text>';
+    return s;
+  }
+  if(f.id==='cuttostatic'){
+    let s='<defs><filter id="n-cs" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>';
+    s+='<pattern id="scan-cs" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="none"/><rect width="4" height="2" fill="#000000" opacity="0.5"/></pattern></defs>';
+    s+='<rect width="480" height="600" filter="url(#n-cs)" opacity="0.7"/>';
+    s+='<rect width="480" height="600" fill="url(#scan-cs)"/>';
+    s+='<rect x="0" y="128" width="480" height="14" fill="#ffffff" opacity="0.14"/>';
+    s+='<rect x="0" y="410" width="480" height="9" fill="#ffffff" opacity="0.12"/>';
+    s+='<rect x="0" y="432" width="480" height="4" fill="#ffffff" opacity="0.18"/>';
+    s+='<rect x="0" y="238" width="480" height="58" fill="#f0f0f0"/>';
+    s+='<text x="240" y="278" text-anchor="middle" style="font-family:var(--sans);font-weight:900;font-size:33px;letter-spacing:2px" fill="#000000">CUT TO STATIC</text>';
+    s+='<rect x="176" y="480" width="128" height="36" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>';
+    s+='<text class="p-cap2" x="240" y="504" text-anchor="middle">NO SIGNAL</text>';
+    return s;
+  }
+  if(f.id==='bluenotation'){
+    let s='<defs><linearGradient id="g-bn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>';
+    s+='<rect x="26" y="372" width="428" height="180" fill="url(#g-bn)"/>';
+    for(let i=0;i<5;i++){s+='<line x1="26" y1="'+(210+i*30)+'" x2="454" y2="'+(210+i*30)+'" stroke="#cfcfcf" stroke-width="2"/>';}
+    const heads=[[110,300],[190,270],[270,240],[350,210]];
+    heads.forEach(p=>{s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="24" ry="18" fill="#f0f0f0"/>';
+      s+='<line x1="'+(p[0]+23)+'" y1="'+p[1]+'" x2="'+(p[0]+23)+'" y2="'+(p[1]-84)+'" stroke="#f0f0f0" stroke-width="5"/>';});
+    s+='<rect x="'+(heads[2][0]+21)+'" y="'+(heads[2][1]-84)+'" width="'+(heads[3][0]-heads[2][0])+'" height="8" fill="#f0f0f0"/>';
+    s+='<ellipse cx="170" cy="452" rx="18" ry="13" fill="#8f8f8f"/><line x1="188" y1="452" x2="188" y2="392" stroke="#8f8f8f" stroke-width="4"/>';
+    s+='<ellipse cx="330" cy="470" rx="18" ry="13" fill="#8f8f8f"/><line x1="348" y1="470" x2="348" y2="410" stroke="#8f8f8f" stroke-width="4"/>';
+    s+='<text class="p-t" x="26" y="112" font-size="58" fill="#ffffff">BLUE</text>';
+    s+='<text class="p-t" x="26" y="160" font-size="42" letter-spacing="6" fill="#ffffff">NOTATION</text>';
+    s+='<text class="p-cap2" x="26" y="528">A COLOUR YOU CAN ONLY HEAR</text>';
+    return s;
+  }
+  if(f.id==='lateindex'){
+    let s='<rect x="66" y="128" width="348" height="330" fill="#e9e9e9"/>';
+    s+='<line x1="66" y1="176" x2="414" y2="176" stroke="#5f5f5f" stroke-width="2.5"/>';
+    for(let i=0;i<7;i++){s+='<line x1="90" y1="'+(214+i*34)+'" x2="390" y2="'+(214+i*34)+'" stroke="#bdbdbd" stroke-width="1.5"/>';}
+    s+='<text x="90" y="244" style="font-family:var(--mono);font-size:14px" fill="#333333">REEL 88 — CONTENT UNSPECIFIED</text>';
+    s+='<text x="90" y="278" style="font-family:var(--mono);font-size:14px" fill="#333333">REC. 19— · PROJECTION UNKNOWN</text>';
+    s+='<text x="90" y="312" style="font-family:var(--mono);font-size:14px" fill="#333333">STATUS: UNFINISHED. KEEP.</text>';
+    s+='<circle cx="80" cy="330" r="6" fill="#060606"/><circle cx="80" cy="364" r="6" fill="#060606"/>';
+    s+='<g transform="rotate(-12 326 150)"><rect x="238" y="118" width="176" height="64" fill="none" stroke="#ffffff" stroke-width="5"/>';
+    s+='<text class="p-t" x="326" y="164" text-anchor="middle" font-size="42" fill="#ffffff">LATE</text></g>';
+    s+='<rect x="170" y="500" width="140" height="16" fill="none" stroke="#8f8f8f" stroke-width="2"/>';
+    s+='<circle cx="182" cy="508" r="3" fill="#8f8f8f"/><circle cx="298" cy="508" r="3" fill="#8f8f8f"/>';
+    s+='<text class="p-t" x="26" y="568" font-size="24" letter-spacing="5" fill="#ffffff">LATE INDEX</text>';
+    return s;
+  }
+  return '';
+}
+function poster(f){
+  return '<svg class="poster" viewBox="0 0 480 600" role="img" aria-label="'+esc(f.art)+'">'
+    +'<rect width="480" height="600" fill="#060606"/>'
+    +posterInner(f)
+    +'<rect x="10" y="10" width="460" height="580" fill="none" stroke="#242424"/>'
+    +'<text class="p-cap" x="26" y="42">BF '+f.n+' · '+f.format.toUpperCase()+' · '+f.runtime+' MIN</text>'
+    +'<text class="p-sign" x="454" y="576" text-anchor="end">BLACK FRAME \u201927</text>'
+    +'</svg>';
+}
+
+/* ============ hero leader countdown ============ */
+function leaderSVG(){
+  return '<svg class="leader" viewBox="0 0 320 344" role="img" aria-label="Code-drawn film leader countdown, a festival motif">'
+    +'<circle cx="160" cy="160" r="152" fill="#0a0a0a" stroke="#2e2e2e" stroke-width="2"/>'
+    +'<circle cx="160" cy="160" r="118" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-dasharray="4 7"/>'
+    +'<line x1="160" y1="8" x2="160" y2="312" stroke="#222222"/>'
+    +'<line x1="8" y1="160" x2="312" y2="160" stroke="#222222"/>'
+    +'<g class="sweep" aria-hidden="true"><path d="M160 160 L160 30 A130 130 0 0 1 290 160 Z" fill="#e0e0e0" opacity="0.85"/></g>'
+    +'<circle cx="160" cy="160" r="76" fill="#000000"/>'
+    +'<text id="leaderNum" class="leader-num" x="160" y="162" text-anchor="middle" dominant-baseline="central">3</text>'
+    +'<path d="M14 14 h26 M14 14 v26 M306 14 h-26 M306 14 v26 M14 306 h26 M14 306 v-26 M306 306 h-26 M306 306 v-26" stroke="#4a4a4a" stroke-width="2" fill="none"/>'
+    +'<text class="p-cap" x="160" y="336" text-anchor="middle">PICTURE START</text>'
+    +'</svg>';
+}
+let leaderTimer=null;
+function initLeader(){
+  if(leaderTimer){clearInterval(leaderTimer);leaderTimer=null;}
+  const el=document.getElementById('leaderNum');
+  if(!el)return;
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){el.textContent='START';el.style.fontSize='40px';return;}
+  const seq=['3','2','1','PICTURE'];let i=0;
+  const set=function(){const v=seq[i];el.textContent=v;el.style.fontSize=(v.length>1?'38px':'');};
+  set();
+  leaderTimer=setInterval(function(){
+    if(!el.isConnected){clearInterval(leaderTimer);leaderTimer=null;return;}
+    i=(i+1)%seq.length;set();
+  },1200);
+}
+
+/* ============ shared render helpers ============ */
+function availChip(f){const n=availability[f.id];
+  if(n===0)return '<span class="chip chip-sold">Sold out</span>';
+  if(n<=4)return '<span class="chip chip-low">Last seats — '+n+' left</span>';
+  return '<span class="chip">'+n+' seats available</span>';}
+function availText(f){const n=availability[f.id];const cap=CFG.cap[f.venue];
+  if(n===0)return 'Sold out — all '+cap+' seats claimed.';
+  if(n<=4)return 'Only '+n+' of '+cap+' seats remain.';
+  return n+' of '+cap+' seats available.';}
+function rowHTML(f){
+  return '<a class="row" href="#/film/'+f.id+'">'
+    +'<span class="row-time">'+f.time+'</span>'
+    +'<span class="row-main"><span class="row-title">'+esc(f.title)+'</span>'
+    +'<span class="row-sub">'+f.venue+' · '+f.runtime+' min · dir. '+esc(f.director)+'</span></span>'
+    +'<span class="row-side">'+availChip(f)+'<span class="row-arrow" aria-hidden="true">→</span></span>'
+    +'</a>';}
+function cardHTML(f){
+  const sold=availability[f.id]===0;
+  return '<article class="card'+(sold?' is-sold':'')+'">'
+    +'<div class="card-media">'+poster(f)+'</div>'
+    +'<div class="card-body">'
+    +'<h3 class="card-title">'+esc(f.title)+'</h3>'
+    +'<p class="card-sub">'+dayLabel(f.date)+' · '+f.time+'</p>'
+    +'<div class="card-meta"><span class="chip chip-venue">'+f.venue+'</span><span class="chip">'+f.runtime+' min</span><span class="chip">'+f.format+'</span></div>'
+    +'<p class="card-avail">'+availText(f)+'</p>'
+    +'</div>'
+    +'<a class="stretch" href="#/film/'+f.id+'" aria-label="'+esc(f.title)+' — screening details and booking"></a>'
+    +'</article>';}
+function dayBlock(day){
+  const list=SORTED.filter(f=>f.date===day);
+  return '<div class="day-block"><div class="day-head"><h3 class="day-title">'+dayLabel(day)+' 2027</h3>'
+    +'<span class="day-count">'+list.length+' screening'+(list.length===1?'':'s')+'</span></div>'
+    +'<div class="rows">'+list.map(rowHTML).join('')+'</div></div>';}
+/* ============ views ============ */
+const app=document.getElementById('app');
+const TICKER='17–19 APRIL 2027 · NORTH QUAY CINEMA · THE VAULT — 24 SEATS · THE ROOF — 18 SEATS · STANDARD £12 · STUDENT £8 · £1.50 BOOKING FEE PER ORDER · FOUR SEATS MAXIMUM · SIMULATED BOX OFFICE · ';
+
+function viewHome(){
+  const avail=sumAvail();
+  app.innerHTML=
+  '<section class="hero"><div class="wrap hero-grid">'
+  +'<div>'
+  +'<p class="kicker">North Quay Cinema · Independent film festival · Third edition</p>'
+  +'<h1 class="display"><span class="blk">BLACK</span><span class="blk hollow">FRAME</span></h1>'
+  +'<p class="hero-dates">17–19 April 2027</p>'
+  +'<p class="hero-meta">Three nights of new independent film in two small rooms — the 24-seat Vault underground and the 18-seat Roof over the harbour. Six screenings, lights down on time, talk afterwards at the bar. Tickets are £12, students £8, with one £1.50 booking fee per order and four seats maximum.</p>'
+  +'<div class="hero-ctas"><a class="btn btn-primary" href="#/programme">See the programme</a><a class="btn btn-ghost" href="#/visit">Practical info</a></div>'
+  +'</div>'
+  +'<div class="hero-art">'+leaderSVG()+'</div>'
+  +'</div></section>'
+  +'<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>'+TICKER+'</span><span>'+TICKER+'</span></div></div>'
+  +'<div class="filmstrip" aria-hidden="true"></div>'
+  +'<section class="sec"><div class="wrap">'
+  +'<div class="sec-head"><h2 class="h2">Programme</h2><a class="btn btn-ghost" href="#/programme">Browse by night</a></div>'
+  +DAYS.map(dayBlock).join('')
+  +'</div></section>'
+  +'<section class="sec"><div class="wrap">'
+  +'<div class="sec-head"><h2 class="h2">The weekend in numbers</h2></div>'
+  +'<div class="stats">'
+  +'<div class="stat"><b>3</b><span>Nights</span></div>'
+  +'<div class="stat"><b>2</b><span>Screens — Vault &amp; Roof</span></div>'
+  +'<div class="stat"><b>6</b><span>Screenings</span></div>'
+  +'<div class="stat"><b>'+avail+'</b><span>Seats available right now</span></div>'
+  +'</div>'
+  +'<p class="small" style="margin-top:14px">Availability updates live as seats are reserved in this browser — the numbers above are honest for this session.</p>'
+  +'</div></section>'
+  +'<section class="sec light"><div class="wrap">'
+  +'<div class="sec-head"><h2 class="h2">A festival built by hand</h2></div>'
+  +'<div class="sec-head" style="display:block"><p class="lede">BLACK FRAME is the North Quay Cinema’s annual three-night statement of intent: six films we could not stop thinking about, projected properly in rooms small enough to hear the projector. No lanyards, no galas — a volunteer-run bar, hand-spliced trailers, and someone who loves each film introducing it.</p>'
+  +'<p style="margin-top:18px"><a class="btn btn-ghost" href="#/about">Read the manifesto</a></p></div>'
+  +'</div></section>';
+  document.title='BLACK FRAME — 17–19 April 2027 · North Quay Cinema';
+  initLeader();
+}
+
+let filter='all';
+function filtered(){return filter==='all'?SORTED:SORTED.filter(f=>f.date===filter);}
+function filterBtnHTML(){
+  const btn=(day,label)=>'<button type="button" class="filter" data-day="'+day+'" aria-pressed="'+(filter===day?'true':'false')+'">'+label+'</button>';
+  return btn('all','All three nights')+DAYS.map(d=>btn(d,dayShort(d))).join('');
+}
+function viewProgramme(){
+  app.innerHTML=
+  '<section class="sec" style="border-top:0"><div class="wrap">'
+  +'<p class="kicker">Programme · 17–19 April 2027 · All six screenings</p>'
+  +'<h1 class="h2" tabindex="-1" style="margin-top:12px">Three nights, six films</h1>'
+  +'<p class="lede" style="margin-top:12px">Filter by night, or read every film in order. Sold-out screenings say so honestly — availability updates as seats are reserved in this browser.</p>'
+  +'<div class="filters" role="group" aria-label="Filter screenings by night" id="filters">'+filterBtnHTML()+'</div>'
+  +'<p class="day-count" id="filterCount" role="status"></p>'
+  +'<div class="cards" id="progList" style="margin-top:16px"></div>'
+  +'</div></section>';
+  const renderList=function(){
+    const list=filtered();
+    $('#progList').innerHTML=list.map(cardHTML).join('');
+    $('#filterCount').textContent=list.length+' screening'+(list.length===1?'':'s')+(filter==='all'?' across the weekend':' on '+dayLabel(filter));
+  };
+  renderList();
+  $('#filters').addEventListener('click',function(e){
+    const b=e.target.closest('.filter');if(!b)return;
+    filter=b.dataset.day;
+    document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x.dataset.day===filter?'true':'false'));
+    renderList();
+    b.focus();
+  });
+  document.title='Programme — BLACK FRAME 2027';
+}
+
+function metaRows(f){
+  return '<div class="meta-row"><dt>Director</dt><dd>'+esc(f.director)+'</dd></div>'
+  +'<div class="meta-row"><dt>Origin · Year</dt><dd>'+esc(f.origin)+' · '+f.year+'</dd></div>'
+  +'<div class="meta-row"><dt>Format</dt><dd>'+esc(f.format)+'</dd></div>'
+  +'<div class="meta-row"><dt>Runtime</dt><dd>'+f.runtime+' minutes</dd></div>'
+  +'<div class="meta-row"><dt>Screen</dt><dd>The '+f.venue+' — '+CFG.cap[f.venue]+' seats</dd></div>'
+  +'<div class="meta-row"><dt>Starts · Doors</dt><dd>'+f.time+' · doors '+doorsTime(f.time)+'</dd></div>'
+  +'<div class="meta-row" style="grid-column:1/-1"><dt>Status</dt><dd>'+availText(f)+'</dd></div>';
+}
+function bookingBlock(f){
+  const n=availability[f.id];
+  if(n===0){
+    return '<section class="soldout" aria-label="This screening is sold out">'
+    +'<div class="stamp">Sold out</div>'
+    +'<p><strong style="color:#e8e8e8">All '+CFG.cap[f.venue]+' seats for this screening are claimed. 0 remain.</strong> Booking stays closed here — this page does not overbook, hold back, or invent seats.</p>'
+    +'<p class="small">A small number of unclaimed holds is released at the box office ten minutes before the start. Ask at the bar; first come, first served.</p>'
+    +'<a class="btn btn-ghost" href="#/programme">Find another screening</a>'
+    +'</section>';
+  }
+  return '<section class="panel" aria-label="Reserve seats for this screening">'
+  +'<div class="panel-head"><h2>Reserve seats</h2><span class="sim-tag">Browser simulation</span></div>'
+  +'<div class="panel-body">'
+  +'<div class="err" id="bkErr" role="alert" tabindex="-1"></div>'
+  +'<p class="remains" id="remains">'+f.venue+' — '+n+' of '+CFG.cap[f.venue]+' seats available</p>'
+  +'<div class="steppers">'
+  +'<div class="step" role="group" aria-label="Standard tickets at £12 each">'
+  +'<div class="step-info"><span class="step-kind">Standard</span><span class="step-price">£12.00 per seat</span></div>'
+  +'<div class="qty"><button type="button" class="step-btn" id="stdMinus" aria-label="Remove one standard ticket">−</button><span class="qval" id="stdVal" aria-live="polite">0</span><button type="button" class="step-btn" id="stdPlus" aria-label="Add one standard ticket">+</button></div>'
+  +'</div>'
+  +'<div class="step" role="group" aria-label="Student tickets at £8 each">'
+  +'<div class="step-info"><span class="step-kind">Student</span><span class="step-price">£8.00 per seat · ID checked at the door</span></div>'
+  +'<div class="qty"><button type="button" class="step-btn" id="stuMinus" aria-label="Remove one student ticket">−</button><span class="qval" id="stuVal" aria-live="polite">0</span><button type="button" class="step-btn" id="stuPlus" aria-label="Add one student ticket">+</button></div>'
+  +'</div>'
+  +'</div>'
+  +'<div class="summary" aria-live="polite">'
+  +'<div class="sum-row" id="sumTix"><span>No tickets selected</span><b>£0.00</b></div>'
+  +'<div class="sum-row"><span>Booking fee — one per order</span><b>£1.50</b></div>'
+  +'<div class="sum-row total"><span>Total</span><b id="sumTotal">£0.00</b></div>'
+  +'</div>'
+  +'<form class="form" id="bkForm" novalidate>'
+  +'<div class="field"><label for="bkName">Name the reservation is held under</label><input id="bkName" name="name" type="text" autocomplete="name" maxlength="80" required></div>'
+  +'<div class="field"><label for="bkEmail">Email for the simulated confirmation</label><input id="bkEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></div>'
+  +'<p class="form-note"><strong>Browser-only simulation.</strong> Nothing is transmitted or stored online — no account, no payment, no data leaves this page. One £1.50 booking fee per order, four seats maximum. The venue cannot see reservations made here.</p>'
+  +'<button class="btn btn-primary" type="submit" id="bkSubmit">Reserve — <span id="btnTotal">£0.00</span></button>'
+  +'</form>'
+  +'</div></section>';
+}
+function npHTML(f){
+  const i=SORTED.findIndex(x=>x.id===f.id);
+  const prev=i>0?SORTED[i-1]:null;
+  const next=i<SORTED.length-1?SORTED[i+1]:null;
+  return '<nav class="np" aria-label="More screenings">'
+  +(prev?'<a class="np-prev" href="#/film/'+prev.id+'"><span>Previous screening</span><strong>'+esc(prev.title)+'</strong></a>':'<div></div>')
+  +(next?'<a class="np-next" href="#/film/'+next.id+'"><span>Next screening</span><strong>'+esc(next.title)+'</strong></a>':'<div></div>')
+  +'</nav>';
+}
+function viewFilm(id){
+  const f=FILMS.find(x=>x.id===id);
+  if(!f){viewNotFound();return;}
+  app.innerHTML=
+  '<div class="wrap"><a class="crumb" href="#/programme">← All screenings</a>'
+  +'<div class="detail">'
+  +'<div class="detail-media">'+poster(f)+'</div>'
+  +'<div class="detail-body">'
+  +'<p class="kicker">'+dayLabel(f.date)+' 2027 · '+f.time+' · The '+f.venue+'</p>'
+  +'<h1 class="detail-title" tabindex="-1">'+esc(f.title)+'</h1>'
+  +'<p class="film-logline">'+esc(f.logline)+'</p>'
+  +'<dl class="meta-dl">'+metaRows(f)+'</dl>'
+  +'<p class="syn">'+esc(f.syn)+'</p>'
+  +'<p class="note">'+esc(f.note)+'</p>'
+  +bookingBlock(f)
+  +npHTML(f)
+  +'</div></div></div>';
+  document.title=f.title+' — BLACK FRAME 2027';
+  wireBooking(f);
+}
+function wireBooking(f){
+  const form=$('#bkForm');if(!form)return;
+  const sel={std:0,stu:0};
+  const errBox=$('#bkErr');
+  const showErr=function(msgs){errBox.innerHTML=msgs.map(esc).join('<br>');errBox.classList.add('show');try{errBox.focus();}catch(e){}};
+  const clearErr=function(){errBox.classList.remove('show');errBox.innerHTML='';};
+  const update=function(){
+    $('#stdVal').textContent=sel.std;$('#stuVal').textContent=sel.stu;
+    $('#stdMinus').disabled=sel.std===0;$('#stuMinus').disabled=sel.stu===0;
+    const sub=sel.std*CFG.std+sel.stu*CFG.stu;
+    const qty=sel.std+sel.stu;
+    $('#sumTix').innerHTML='<span>'+(qty?(sel.std+' × standard · '+sel.stu+' × student'):'No tickets selected')+'</span><b>'+gbp(sub)+'</b>';
+    const total=qty>0?sub+CFG.fee:0;
+    $('#sumTotal').textContent=gbp(total);
+    $('#btnTotal').textContent=gbp(total);
+  };
+  const attempt=function(kind,delta){
+    clearErr();
+    const rem=availability[f.id];
+    const cur=sel.std+sel.stu;
+    if(delta>0){
+      if(cur+delta>CFG.max){showErr(['Maximum four seats per order. Remove a ticket to choose a different mix.']);return;}
+      if(cur+delta>rem){showErr(['Only '+rem+' seat'+(rem===1?'':'s')+' remain for this screening — the order cannot exceed what is actually available.']);return;}
+    }
+    sel[kind]=Math.max(0,sel[kind]+delta);
+    update();
+  };
+  $('#stdPlus').addEventListener('click',()=>attempt('std',1));
+  $('#stdMinus').addEventListener('click',()=>attempt('std',-1));
+  $('#stuPlus').addEventListener('click',()=>attempt('stu',1));
+  $('#stuMinus').addEventListener('click',()=>attempt('stu',-1));
+  const iName=$('#bkName'),iEmail=$('#bkEmail');
+  [iName,iEmail].forEach(i=>i.addEventListener('input',()=>{i.removeAttribute('aria-invalid');clearErr();}));
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    const name=iName.value.trim(),email=iEmail.value.trim();
+    const qty=sel.std+sel.stu;
+    const errs=[];
+    if(qty<1)errs.push('Add at least one ticket before reserving.');
+    if(qty>CFG.max)errs.push('Maximum four seats per order.');
+    if(qty>availability[f.id])errs.push('Only '+availability[f.id]+' seat'+(availability[f.id]===1?'':'s')+' remain — the order exceeds availability.');
+    if(name.length<2)errs.push('Enter the name the reservation is held under (at least 2 characters).');
+    if(!EMAIL_RE.test(email))errs.push('Enter a valid email address — for example name@example.com.');
+    if(name.length>=2)iName.removeAttribute('aria-invalid');else iName.setAttribute('aria-invalid','true');
+    if(EMAIL_RE.test(email))iEmail.removeAttribute('aria-invalid');else iEmail.setAttribute('aria-invalid','true');
+    if(errs.length){showErr(errs);return;}
+    const sub=sel.std*CFG.std+sel.stu*CFG.stu;
+    availability[f.id]=availability[f.id]-qty;
+    saveAV();updateFootStats();
+    lastConf={ref:makeRef(),filmId:f.id,film:f.title,day:dayLabel(f.date),date:f.date,time:f.time,venue:f.venue,runtime:f.runtime,
+      std:sel.std,stu:sel.stu,sub:sub,fee:CFG.fee,total:sub+CFG.fee,name:name,email:email,
+      cap:CFG.cap[f.venue],at:new Date().toISOString()};
+    saveConf();
+    location.hash='#/confirmation';
+  });
+  update();
+}
+
+function viewAbout(){
+  app.innerHTML=
+  '<section class="sec" style="border-top:0"><div class="wrap" style="max-width:820px">'
+  +'<p class="kicker">About the festival</p>'
+  +'<h1 class="h2" tabindex="-1" style="margin-top:12px">A festival built by hand</h1>'
+  +'<p class="lede" style="margin-top:16px">BLACK FRAME is the North Quay Cinema’s annual three-night statement of intent. We are a community cinema run by volunteers, and once a year we clear the calendar and show the films we cannot stop thinking about — new independent work about night shifts, dead signals, archives and afterimages, projected properly in rooms small enough to hear the projector breathe.</p>'
+  +'<p class="lede" style="margin-top:14px">The rules are simple. Every film gets a real print or a real DCP, never a stream. Every screening is introduced by a person, not a slide. Every room stays small — twenty-four seats underground in the Vault, eighteen over the harbour on the Roof — because films this sharp deserve audiences that lean in. The bar is cash and card, the trailers are spliced by hand, and the lights come down exactly on time.</p>'
+  +'<p class="lede" style="margin-top:14px">This year’s programme is an inventory of things about to disappear: a photo lab, analogue broadcast, a decommissioned lighthouse, a national archive. We booked all six because they each argue, in their own register, that endings are worth watching closely.</p>'
+  +'<h2 class="h3" style="margin-top:40px">The facts</h2>'
+  +'<dl class="meta-dl" style="max-width:560px">'
+  +'<div class="meta-row"><dt>Dates</dt><dd>17–19 April 2027</dd></div>'
+  +'<div class="meta-row"><dt>Screens</dt><dd>Vault — 24 seats · Roof — 18 seats</dd></div>'
+  +'<div class="meta-row"><dt>Tickets</dt><dd>£12 standard · £8 student</dd></div>'
+  +'<div class="meta-row"><dt>Booking fee</dt><dd>£1.50 — one per order, not per seat</dd></div>'
+  +'<div class="meta-row"><dt>Order limit</dt><dd>Four seats maximum per order</dd></div>'
+  +'<div class="meta-row"><dt>Box office</dt><dd>Opens with doors, 30 minutes before each screening</dd></div>'
+  +'</dl>'
+  +'<p><a class="btn btn-primary" href="#/programme">See the programme</a> <a class="btn btn-ghost" href="#/visit">Plan your visit</a></p>'
+  +'</div></section>';
+  document.title='About — BLACK FRAME 2027';
+}
+
+function viewVisit(){
+  app.innerHTML=
+  '<section class="sec" style="border-top:0"><div class="wrap" style="max-width:820px">'
+  +'<p class="kicker">Visit · North Quay Cinema</p>'
+  +'<h1 class="h2" tabindex="-1" style="margin-top:12px">Find us, then find your seat</h1>'
+  +'<dl class="meta-dl" style="margin-top:24px">'
+  +'<div class="meta-row"><dt>Address</dt><dd>North Quay Cinema · Arch 9, East Quay · Harbour City</dd></div>'
+  +'<div class="meta-row"><dt>Getting here</dt><dd>Ten minutes on foot from the central station — follow the cranes</dd></div>'
+  +'</dl>'
+  +'<h2 class="h3" style="margin-top:34px">Tickets</h2>'
+  +'<dl class="meta-dl">'
+  +'<div class="meta-row"><dt>Standard</dt><dd>£12.00</dd></div>'
+  +'<div class="meta-row"><dt>Student</dt><dd>£8.00 — ID checked at the door</dd></div>'
+  +'<div class="meta-row"><dt>Booking fee</dt><dd>£1.50 per order</dd></div>'
+  +'<div class="meta-row"><dt>Order limit</dt><dd>Four seats maximum per order</dd></div>'
+  +'</dl>'
+  +'<h2 class="h3" style="margin-top:34px">The two rooms</h2>'
+  +'<p class="lede" style="margin-top:12px"><strong style="color:#ffffff">The Vault</strong> — twenty-four seats underground, black walls, a 4-metre screen and the good projector. Step-free access throughout; the bar runs a dumbwaiter from upstairs so nobody climbs for a drink.</p>'
+  +'<p class="lede" style="margin-top:12px"><strong style="color:#ffffff">The Roof</strong> — eighteen seats under open sky, reached by two flights of stairs (eighteen steps, handrail on the left). Blankets are free at the bar. We hold two seats per Roof screening for anyone who needs companion seating — ask at the box office when doors open.</p>'
+  +'<h2 class="h3" style="margin-top:34px">Doors &amp; timing</h2>'
+  +'<p class="lede" style="margin-top:12px">Doors and the box office open thirty minutes before each screening. Unclaimed holds are released ten minutes before the start. Shorts end when they end; the bar stays open an hour after every film.</p>'
+  +'<p class="note" style="margin-top:28px"><strong>About this website:</strong> the entire box office here is a browser-only simulation. Reservations are stored in this browser only, nothing is transmitted, and no personal data leaves this page. The venue cannot see seats reserved here — at the festival, book at the box office itself.</p>'
+  +'<p><a class="btn btn-primary" href="#/programme">Browse the programme</a></p>'
+  +'</div></section>';
+  document.title='Visit — BLACK FRAME 2027';
+}
+
+function viewConfirmation(){
+  if(!lastConf||!lastConf.ref){
+    app.innerHTML=
+    '<section class="sec" style="border-top:0"><div class="wrap conf">'
+    +'<p class="kicker">Box office · Simulation</p>'
+    +'<h1 class="h2" tabindex="-1" style="margin-top:12px">No confirmation in this browser yet</h1>'
+    +'<p class="lede" style="margin-top:14px">When you complete a reservation, its reference appears here — and it survives reloading the page, because it is kept in this browser’s local storage. Nothing is ever stored outside this device.</p>'
+    +'<p style="margin-top:22px"><a class="btn btn-primary" href="#/programme">Browse the programme</a></p>'
+    +'</div></section>';
+    document.title='Confirmation — BLACK FRAME 2027 (simulation)';
+    return;
+  }
+  const c=lastConf;
+  const when=new Date(c.at);
+  app.innerHTML=
+  '<div class="watermark">Local browser simulation — no data transmitted</div>'
+  +'<section class="sec" style="border-top:0"><div class="wrap conf">'
+  +'<p class="kicker">Reservation held · <span class="sim-tag">Simulation</span></p>'
+  +'<h1 class="h2" tabindex="-1" style="margin-top:12px">Seats reserved</h1>'
+  +'<p class="ref-label" style="margin-top:18px">Confirmation reference</p>'
+  +'<p class="ref" id="refText" aria-label="Confirmation reference '+esc(c.ref)+'">'+esc(c.ref)+'</p>'
+  +'<p class="lede">Show this reference at the box office thirty minutes before the start. In this simulation the reference lives only in this browser — it survives reloads and resets only if you reset the simulation.</p>'
+  +'<dl class="conf-grid">'
+  +'<div class="meta-row"><dt>Film</dt><dd>'+esc(c.film)+'</dd></div>'
+  +'<div class="meta-row"><dt>Night</dt><dd>'+esc(c.day)+' 2027</dd></div>'
+  +'<div class="meta-row"><dt>Starts · Doors</dt><dd>'+esc(c.time)+' · doors '+doorsTime(c.time)+'</dd></div>'
+  +'<div class="meta-row"><dt>Screen</dt><dd>The '+esc(c.venue)+' — '+c.cap+' seats</dd></div>'
+  +'<div class="meta-row"><dt>Tickets</dt><dd>'+c.std+' × standard · '+c.stu+' × student</dd></div>'
+  +'<div class="meta-row"><dt>Ticket price</dt><dd>'+gbp(c.sub)+'</dd></div>'
+  +'<div class="meta-row"><dt>Booking fee</dt><dd>'+gbp(c.fee)+'</dd></div>'
+  +'<div class="meta-row"><dt>Total</dt><dd>'+gbp(c.total)+'</dd></div>'
+  +'<div class="meta-row"><dt>Reserved for</dt><dd>'+esc(c.name)+'</dd></div>'
+  +'<div class="meta-row"><dt>Status</dt><dd>Held in this browser only — the venue cannot see it</dd></div>'
+  +'</dl>'
+  +'<div class="conf-actions">'
+  +'<button type="button" class="btn btn-ghost" id="copyRef">Copy reference</button>'
+  +'<a class="btn btn-primary" href="#/programme">Back to the programme</a>'
+  +'<button type="button" class="btn btn-ghost" id="confReset">Reset simulation</button>'
+  +'</div>'
+  +(storageOK?'<p class="small" style="margin-top:16px">Recorded '+when.toLocaleString('en-GB')+' · kept in this browser’s local storage until you reset it.</p>'
+   :'<p class="small" style="margin-top:16px">Note: this browser is blocking local storage, so this confirmation will not survive a reload.</p>')
+  +'</div></section>';
+  document.title='Confirmation — BLACK FRAME 2027 (simulation)';
+  const copy=$('#copyRef');
+  copy.addEventListener('click',async function(){
+    const refText=c.ref;
+    try{await navigator.clipboard.writeText(refText);toast('Reference '+refText+' copied to the clipboard.');}
+    catch(e){
+      const r=document.createRange();r.selectNodeContents($('#refText'));
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      toast('Reference selected — press Ctrl or Cmd+C to copy.');
+    }
+  });
+  armReset($('#confReset'),'Reset simulation');
+}
+
+function viewNotFound(){
+  app.innerHTML=
+  '<section class="sec" style="border-top:0"><div class="wrap conf">'
+  +'<p class="kicker">Nothing at this address</p>'
+  +'<h1 class="h2" tabindex="-1" style="margin-top:12px">This frame is blank</h1>'
+  +'<p class="lede" style="margin-top:14px">The address you followed does not match a screening, night or page of the festival. Everything real is one click away.</p>'
+  +'<p style="margin-top:22px"><a class="btn btn-primary" href="#/programme">Go to the programme</a></p>'
+  +'</div></section>';
+  document.title='Not found — BLACK FRAME 2027';
+}
+
+/* ============ reset ============ */
+function armReset(btn,label){
+  if(!btn)return;
+  btn.dataset.armed='';btn.textContent=label;
+  btn.addEventListener('click',function(){
+    if(btn.dataset.armed==='1'){resetSim();}
+    else{
+      btn.dataset.armed='1';
+      btn.textContent='Confirm reset — clears the reservation';
+      toast('Press again to reset the simulation to opening availability.');
+      setTimeout(function(){btn.dataset.armed='';btn.textContent=label;},6000);
+    }
+  });
+}
+function resetSim(){
+  availability=Object.assign({},SEED);
+  lastConf=null;
+  try{localStorage.removeItem(AV_KEY);localStorage.removeItem(CONF_KEY);}catch(e){}
+  updateFootStats();
+  toast('Simulation reset — opening availability restored, confirmation cleared.');
+  route();
+}
+
+/* ============ router ============ */
+let firstRoute=true;
+function setNav(name){
+  const map={programme:'programme',about:'about',visit:'visit',film:'programme'};
+  document.querySelectorAll('.primary a').forEach(a=>{
+    if(map[name]===a.dataset.nav)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+}
+function focusH1(){
+  const h=app.querySelector('h1');
+  if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true});}catch(e){}}
+}
+function route(){
+  const h=location.hash.replace(/^#\/?/,'');
+  const parts=h.split('/');
+  const name=parts[0]||'';
+  if(name==='')viewHome();
+  else if(name==='programme')viewProgramme();
+  else if(name==='film')viewFilm(parts[1]);
+  else if(name==='about')viewAbout();
+  else if(name==='visit')viewVisit();
+  else if(name==='confirmation')viewConfirmation();
+  else viewNotFound();
+  setNav(name);
+  window.scrollTo(0,0);
+  if(firstRoute){firstRoute=false;}else{focusH1();}
+}
+window.addEventListener('hashchange',route);
+
+/* ============ footer & boot ============ */
+function updateFootStats(){
+  const el=document.getElementById('footStats');
+  if(el)el.textContent=sumAvail()+' of 126 seats still available across six screenings.';
+}
+document.getElementById('footReset').addEventListener('click',function(){
+  if(this.dataset.armed==='1'){resetSim();}
+  else{
+    this.dataset.armed='1';
+    this.textContent='Confirm reset — clears bookings & confirmation';
+    setTimeout(()=>{this.dataset.armed='';this.textContent='Reset simulation data';},6000);
+  }
+});
+if(!storageOK){
+  const n=document.createElement('p');
+  n.className='small';
+  n.textContent='Note: this browser is blocking local storage, so the simulation will not survive a reload.';
+  const f=document.querySelector('.foot-grid');
+  if(f)f.appendChild(n);
+}
+updateFootStats();
+route();
+</script>
+</body>
+</html>
