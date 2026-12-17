@@ -191,7 +191,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.set_viewport_size({"width":1440,"height":1000})
         page.goto(url+"?view=challenges")
         page.locator(".cards article").first.wait_for()
-        assert page.locator(".cards article").count()==10
+        assert page.locator(".cards article").count()==11
         page.screenshot(path=str(evidence/"dashboard.png"),full_page=False)
         page.set_viewport_size({"width":390,"height":844})
         page.screenshot(path=str(evidence/"dashboard-mobile.png"),full_page=False)

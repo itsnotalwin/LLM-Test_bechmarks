@@ -4,16 +4,20 @@ import zipfile
 from pathlib import Path
 from ingest import catalog, ingest_zip, build_index, write, ingest_scores, RUBRIC_IDS, normalize_score, recover_rejected
 import json
+import struct
+import zlib
 
 class Intake(unittest.TestCase):
     def test_catalog(self):
         rows = catalog(Path("prompts"))
-        self.assertEqual(len(rows), 10)
+        self.assertEqual(len(rows), 11)
         for p in rows:
             self.assertIn(f"**{p['number']:03d}__MODEL_SLUG__HARNESS_SLUG__RUN_DATE__v1**", p["prompt"])
             self.assertIn(f'"prompt": "{p["id"]}"', p["prompt"])
             self.assertEqual(p["prompt"].count("## Submission contract — mandatory"), 1)
             self.assertNotIn("{model}-{harness}", p["prompt"])
+            self.assertIn("## Monochrome art direction", p["prompt"])
+            self.assertIn("R=G=B", p["prompt"])
     def test_import_duplicate_and_scores(self):
         with tempfile.TemporaryDirectory() as t:
             root = Path(t)
@@ -171,6 +175,51 @@ class Intake(unittest.TestCase):
                 z.writestr("workspace/submission/index.html", "<title>Wrong</title>")
             with self.assertRaises(ValueError):
                 ingest_zip(ambiguous, runs, ids)
+
+    def test_iphone_pwa_import_and_rejections(self):
+        from ingest import PWA_ID, validate_pwa_submission
+        def png(size):
+            def chunk(kind, data):
+                return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data)&0xffffffff)
+            header=struct.pack(">IIBBBBB",size,size,8,2,0,0,0)
+            rows=b"".join(bytes([0])+bytes([255])*(size*3) for _ in range(size))
+            return bytes((137,80,78,71,13,10,26,10))+chunk(b"IHDR",header)+chunk(b"IDAT",zlib.compress(rows))+chunk(b"IEND",b"")
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)
+            meta={"schema_version":1,"model":"pwa-test","harness":"ios","date":"2026-12-17","version":1,"entry":"index.html","prompt":PWA_ID}
+            manifest={"name":"Creative Game","short_name":"Game","start_url":"./index.html","scope":"./","display":"standalone","theme_color":"#111","background_color":"#ffffff","icons":[{"src":f"./icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in (192,512)]}
+            (root/"meta.json").write_text(json.dumps(meta))
+            (root/"manifest.webmanifest").write_text(json.dumps(manifest))
+            (root/"index.html").write_text('<meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><script>navigator.serviceWorker.register("./sw.js")</script>')
+            (root/"sw.js").write_text('self.addEventListener("install",()=>caches.open("v1"));self.addEventListener("fetch",()=>{});')
+            for name,n in (("icon-192.png",192),("icon-512.png",512),("apple-touch-icon.png",180)):
+                (root/name).write_bytes(png(n))
+            validate_pwa_submission(root)
+            zip_path=root/"valid-pwa.zip"
+            with zipfile.ZipFile(zip_path,"w") as z:
+                for name in ("index.html","meta.json","manifest.webmanifest","sw.js","icon-192.png","icon-512.png","apple-touch-icon.png"):
+                    z.write(root/name,name)
+            runs=root/"runs"
+            runs.mkdir()
+            ingest_zip(zip_path,runs,{PWA_ID})
+            self.assertTrue((runs/"pwa-test__ios__2026-12-17"/PWA_ID/"sw.js").is_file())
+            manifest["scope"]="/"
+            (root/"manifest.webmanifest").write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError,"relative start_url"):
+                validate_pwa_submission(root)
+            manifest["scope"]="./"
+            manifest["theme_color"]="#ff0000"
+            (root/"manifest.webmanifest").write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError,"grayscale"):
+                validate_pwa_submission(root)
+            manifest["theme_color"]="#111"
+            (root/"manifest.webmanifest").write_text(json.dumps(manifest))
+            (root/"icon-512.png").write_bytes(png(192))
+            with self.assertRaisesRegex(ValueError,"PNG header"):
+                validate_pwa_submission(root)
+            (root/"icon-512.png").unlink()
+            with self.assertRaisesRegex(ValueError,"missing required root file"):
+                validate_pwa_submission(root)
 
     def test_traversal(self):
         with tempfile.TemporaryDirectory() as t:

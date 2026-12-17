@@ -1,3 +1,3 @@
-# Core 10 canonical challenge briefs
+# Core 11 canonical challenge briefs
 
-Exactly 10 numbered standalone prompts, each built from the same section order, verbatim creative/runtime clauses and submission contract; only task-specific client data, deliverables and acceptance tests vary. `scripts/ingest.py` derives the public `data/catalog.json` and validates these rules. Never customize a brief per model. Changing the suite requires a versioned reset with matching run data; consult `SCORING.md` and `PROJECT.md`.
+Eleven distinct challenges (001–011) share identical creative, runtime/accessibility and submission clauses and section order. Each contains original fixed inputs, explicit monochrome art direction and a reproducible acceptance walkthrough. Challenge 011 is an independently invented, offline-capable iPhone 16 game PWA with root manifest, relative-scope service worker and genuine PNG icons. `scripts/ingest.py` derives `data/catalog.json`, verifies common clauses and checks PWA packaging for new submissions. Give each competing model the exact unchanged challenge text. Do not change accepted briefs per model. See `SCORING.md` and `PROJECT.md`.

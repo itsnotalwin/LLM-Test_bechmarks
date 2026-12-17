@@ -2,6 +2,7 @@
 """Safe metadata-routed, immutable per-prompt ZIP intake."""
 import argparse
 import json
+import struct
 import math
 import html
 import re
@@ -16,6 +17,7 @@ RUN_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{0,99}__[a-z0-9][a-z0-9.-]{0,99}__\d{4}
 PID_RE = re.compile(r"^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9.-]{0,99}$")
 SKIP = {"__MACOSX", ".DS_Store"}
+PWA_ID = "011-iphone-game-pwa"
 
 # Explicit organizer alias: gemini-chat is the same harness as gemini-web.
 def canonical_harness(value):
@@ -42,14 +44,15 @@ def catalog(directory):
     rows = []
     shared = None
     expected_headings = (
-        "Client brief", "Fixed inputs", "Required deliverable", "Creative ownership",
+        "Client brief", "Fixed inputs", "Required deliverable",
+        "Monochrome art direction", "Creative ownership",
         "Runtime, design and accessibility", "Acceptance walkthrough",
         "Submission contract — mandatory",
     )
     def section(body, title):
         match = re.search(r"(?ms)^## " + re.escape(title) + r"\n(.*?)(?=^## |\Z)", body)
         if not match or not match.group(1).strip():
-            raise ValueError("missing or empty Core 10 section: " + title)
+            raise ValueError("missing or empty Core 11 section: " + title)
         return match.group(1).strip()
 
     for p in sorted(directory.glob("[0-9][0-9][0-9]-*.md")):
@@ -63,9 +66,12 @@ def catalog(directory):
             raise ValueError("missing or mismatched submission contract: " + p.name)
         headings = tuple(re.findall(r"(?m)^## (.+)$", body))
         if headings != expected_headings:
-            raise ValueError("nonstandard Core 10 prompt sections: " + p.name)
+            raise ValueError("nonstandard Core 11 prompt sections: " + p.name)
         # Each model gets the SAME shared instructions, modified only for the task-specific
         # brief/fixed inputs/deliverable/acceptance; packaging differs only in prompt ID.
+        art = section(body, "Monochrome art direction")
+        if not any(s in art.lower() for s in ("black", "white", "gray", "grey", "monochrome", "grayscale")):
+            raise ValueError("missing monochrome art direction: " + p.name)
         creative, runtime = (section(body, "Creative ownership"),
                              section(body, "Runtime, design and accessibility"))
         submission = section(body, "Submission contract — mandatory")
@@ -75,16 +81,16 @@ def catalog(directory):
         if shared is None:
             shared = normalized
         elif shared != normalized:
-            raise ValueError("shared Core 10 contract differs: " + p.name)
-        if "STRICTLY MONOCHROME" not in runtime or "390×844" not in runtime:
+            raise ValueError("shared Core 11 contract differs: " + p.name)
+        if "STRICTLY MONOCHROME" not in runtime or "390×844" not in runtime or "R=G=B" not in runtime:
             raise ValueError("missing monochrome or standard viewport contract: " + p.name)
         heading = re.search(r"(?m)^# " + re.escape(number) + r" · (.+)$", body)
         if not heading:
             raise ValueError("missing or mismatched challenge title: " + p.name)
         rows.append({"id": p.stem, "number": int(number), "category": category,
                      "title": heading.group(1).strip(), "prompt": body})
-    if [p["number"] for p in rows] != list(range(1, 11)):
-        raise ValueError("expected exactly prompts 001 through 010")
+    if [p["number"] for p in rows] != list(range(1, 12)):
+        raise ValueError("expected exactly prompts 001 through 011")
     return rows
 
 def safe_extract(path, dest):
@@ -119,6 +125,61 @@ def safe_extract(path, dest):
                 with archive.open(entry) as source, target.open("xb") as output:
                     shutil.copyfileobj(source, output)
 
+def validate_pwa_submission(source):
+    """Structural PWA check; a real iPhone Safari install still needs manual testing."""
+    mandatory = ("manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png")
+    for filename in mandatory:
+        if not (source / filename).is_file():
+            raise ValueError("011 PWA missing required root file: " + filename)
+    try:
+        manifest = read(source / "manifest.webmanifest")
+    except (OSError, ValueError, UnicodeError) as exc:
+        raise ValueError("011 PWA manifest is not valid JSON") from exc
+    if not isinstance(manifest, dict):
+        raise ValueError("011 PWA manifest must be a JSON object")
+    if not all(isinstance(manifest.get(k), str) and manifest[k].strip()
+               for k in ("name", "short_name")):
+        raise ValueError("011 PWA manifest requires a name and short_name")
+    if (manifest.get("start_url"), manifest.get("scope"), manifest.get("display")) != (
+            "./index.html", "./", "standalone"):
+        raise ValueError("011 PWA manifest requires relative start_url/scope and standalone mode")
+    def grayscale(value):
+        if not isinstance(value, str):
+            return False
+        match = re.fullmatch(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})", value)
+        if not match:
+            return False
+        digits = match.group(1).lower()
+        return (len(digits) == 3 and len(set(digits)) == 1) or (
+            len(digits) == 6 and digits[0:2] == digits[2:4] == digits[4:6])
+    for key in ("theme_color", "background_color"):
+        if not grayscale(manifest.get(key)):
+            raise ValueError("011 PWA manifest must have a grayscale " + key)
+    icons = manifest.get("icons")
+    if not isinstance(icons, list):
+        raise ValueError("011 PWA manifest must list its icons")
+    for size in (192, 512):
+        if not any(isinstance(icon, dict) and icon.get("src") == f"./icon-{size}.png"
+                   and icon.get("sizes") == f"{size}x{size}"
+                   and icon.get("type", "image/png") == "image/png" for icon in icons):
+            raise ValueError(f"011 PWA manifest missing icon-{size}.png metadata")
+    signature = bytes((137, 80, 78, 71, 13, 10, 26, 10))
+    for filename, size in (("icon-192.png", 192), ("icon-512.png", 512),
+                           ("apple-touch-icon.png", 180)):
+        data = (source / filename).read_bytes()
+        if (len(data) < 33 or data[:8] != signature or data[12:16] != b"IHDR"
+            or struct.unpack(">II", data[16:24]) != (size, size)):
+            raise ValueError("011 PWA icon missing valid PNG header/dimensions: " + filename)
+    html_text = (source / "index.html").read_text(encoding="utf-8", errors="replace")
+    if not all(s in html_text for s in ("manifest.webmanifest", "apple-touch-icon.png", "viewport-fit=cover")):
+        raise ValueError("011 PWA HTML must link manifest, Apple icon and safe-area viewport")
+    if not re.search(r"serviceWorker\s*\.\s*register\s*\(", html_text):
+        raise ValueError("011 PWA HTML must register its service worker")
+    worker = (source / "sw.js").read_text(encoding="utf-8", errors="replace")
+    if not all(s in worker for s in ("install", "fetch", "caches")):
+        raise ValueError("011 PWA worker must have install/fetch cache handlers")
+
+
 def metadata(source, ids):
     m = read(source / "meta.json")
     if not isinstance(m, dict) or type(m.get("schema_version")) is not int or m["schema_version"] != 1:
@@ -131,7 +192,7 @@ def metadata(source, ids):
     if type(version) is not int or not 1 <= version <= 999:
         raise ValueError("version must be a positive integer up to 999")
     if not isinstance(pid, str) or pid not in ids:
-        raise ValueError("unknown prompt: use its exact 001-... through 010-... ID")
+        raise ValueError("unknown prompt: use its exact 001-... through 011-... ID")
     if m.get("entry") != "index.html" or not (source / "index.html").is_file():
         raise ValueError("index.html must be at project root")
     if "scores" in m or (source / "scores.json").exists():
@@ -168,6 +229,8 @@ def ingest_zip(path, runs, ids):
             if source != root and (source.parent != root or any(p != source and p.name not in SKIP for p in root.iterdir())):
                 raise ValueError("use a flat archive or one wrapper folder")
         name, pid, info = metadata(source, ids)
+        if pid == PWA_ID:
+            validate_pwa_submission(source)
         run = runs / name
         dest = run / pid
         if dest.exists():
